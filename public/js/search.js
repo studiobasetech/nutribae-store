@@ -12,7 +12,7 @@
     { title: "Play To Win · win free products", href: "bakery.html", words: "game play win free products stars coupons invite friends juego gratis" },
     { title: "Recipes", href: "recipes.html", words: "recipes cookbook desserts smoothies recetas" },
     { title: "Quiz Lab", href: "plan.html", words: "quiz quizzes sweet plan routine" },
-    { title: "My Sweet Day", href: "my-day.html", words: "my sweet day tracker water protein streak habits" },
+    { title: "Wellness Tracker", href: "my-day.html", words: "wellness tracker my sweet day daily habit tracker water protein streak habits" },
     { title: "Sweet Swap", href: "swap.html", words: "swap craving dessert alternative" },
     { title: "FAQ", href: "faq.html", words: "faq questions shipping returns refund orders tracking ingredients help" },
     { title: "About us", href: "about.html", words: "about founder story brand" },

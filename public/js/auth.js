@@ -1,7 +1,7 @@
 /* ==========================================================================
    Customer accounts in the browser: Google, Apple, or email + password.
    Once signed in, this device's NutriBae data (profile, favorites,
-   addresses, orders, coupons, rewards, My Sweet Day progress) is merged with
+   addresses, orders, coupons, rewards, Wellness Tracker progress) is merged with
    the account and kept in sync, so it shows up on every device.
    window.NB_auth: { user, signedIn, google(el), apple(), emailSignUp(), emailSignIn(),
                      resetStart(), resetFinish(), signOut(), deleteAccount(), onChange(fn) }

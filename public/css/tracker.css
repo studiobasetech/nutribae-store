@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Wellness Tracker (my-day.html) — polished look + wide computer layout
+   Text: black, white or logo pink.
+   ========================================================================== */
+.day--tech { gap: 20px; }
+
+/* Dashboard hero */
+.day--tech .dash { border-radius: 32px; border-color: #F6D9E8;
+  background: radial-gradient(70% 90% at 100% 0%, #FFD9EC 0%, rgba(255,217,236,0) 60%), radial-gradient(60% 80% at 0% 100%, #EFE7FF 0%, rgba(239,231,255,0) 60%), radial-gradient(40% 60% at 55% 50%, #FFF6D8 0%, rgba(255,246,216,0) 70%), #fff;
+  box-shadow: 0 30px 60px -36px rgba(241,158,200,.75); }
+.dash__title { letter-spacing: -1.4px; }
+.dash__eyebrow { color: #F19EC8 !important; }
+.dash__stats > div { border-radius: 18px; box-shadow: 0 8px 18px -14px rgba(17,17,17,.3); transition: transform .2s; }
+.dash__stats > div:hover { transform: translateY(-2px); }
+.dash__stats strong { color: #111; }
+.ring > span { box-shadow: 0 4px 10px -6px rgba(17,17,17,.3); }
+.rings b { color: #111; }
+
+/* "How it works" */
+.day--tech .explain { border-radius: 26px; padding: 22px; }
+.explain__grid li { border-radius: 18px; padding: 16px; transition: transform .2s, box-shadow .2s; }
+.explain__grid li:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(241,158,200,.8); }
+.explain__ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: #FFF3F9; }
+
+/* Tabs */
+.day--tech .tabs { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); }
+.day--tech .seg { background: #FFF0F7; border-radius: 18px; padding: 5px; }
+.day--tech .seg__btn { color: #111; border-radius: 14px; min-height: 44px; font-size: 14px; }
+.day--tech .seg__btn[aria-pressed="true"] { background: #F19EC8; color: #fff; box-shadow: 0 8px 18px -10px rgba(241,158,200,.95); }
+
+/* Cards */
+.day--tech .card { position: relative; border-radius: 24px; padding: 22px; border-color: #F4E3EC; box-shadow: 0 14px 32px -24px rgba(17,17,17,.3); overflow: hidden; }
+.day--tech .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #F7C9DF, #F19EC8, #E3DCFF); opacity: .9; }
+.day--tech .card--blush { background: linear-gradient(135deg, #FFF3F9, #F6F0FF); }
+.day--tech .card__head { align-items: center; }
+.day--tech .card__head h2 { display: flex; align-items: center; gap: 10px; font-size: 19px; }
+.tk-ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 12px; background: #FFF3F9; font-size: 18px; }
+.day--tech .card__hint { color: #111; opacity: .6; }
+
+/* ---------- Computer: wide layout, less empty space ---------- */
+@media (min-width: 1024px) {
+  .day--tech { max-width: 1240px; padding-left: 28px; padding-right: 28px; }
+  /* hero: greeting + stats on the left, score + rings on the right */
+  .day--tech .dash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "head body" "stats body"; column-gap: 40px; align-items: center; padding: 36px 40px; }
+  .day--tech .dash__head { grid-area: head; align-self: end; }
+  .day--tech .dash__body { grid-area: body; margin-top: 0; }
+  .day--tech .dash__stats { grid-area: stats; align-self: start; }
+  .day--tech .dash__title { font-size: 48px; line-height: 52px; }
+  .day--tech .dash__sub { font-size: 15.5px; line-height: 1.6; }
+  /* tabs centered */
+  .day--tech .tabs .seg { max-width: 760px; margin: 0 auto; }
+  /* each tab's cards side by side */
+  .day--tech section[data-panel] { max-width: none; width: 100%; margin: 0; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .day--tech section[data-panel] > .card:first-child,
+  .day--tech section[data-panel="today"] > .card:last-child,
+  .day--tech section[data-panel="points"] > .card:last-child,
+  .day--tech section[data-panel="refill"] > .card,
+  .day--tech section[data-panel="connect"] > .card { grid-column: 1 / -1; }
+  .day--tech section[data-panel="feel"] > .card:first-child { grid-column: auto; }
+  .day--tech section[data-panel][hidden] { display: none; }
+  .day--tech section[data-panel="connect"] .wear { max-width: none; }
+}
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .day--tech .dash { grid-template-columns: 1fr; grid-template-areas: "head" "body" "stats"; }
+}
+.day--tech .rd-actions .btn { flex: 0 0 auto; min-width: 140px; }

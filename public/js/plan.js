@@ -251,7 +251,7 @@
     </section>`;
     root.innerHTML = resultShell(plan.name, "A simple routine built around what you told us. Change it anytime.",
       productsCard(plan.items.map((i) => i.id), why) + routine + recipesCard(plan.recipes) +
-      `<a class="btn btn--ghost btn--block" href="my-day.html">Track it in My Sweet Day</a>` + actions(plan.items.map((i) => i.id)), quiz.color);
+      `<a class="btn btn--ghost btn--block" href="my-day.html">Track it in the Wellness Tracker</a>` + actions(plan.items.map((i) => i.id)), quiz.color);
     if (fresh) {
       S.plan = plan;
       S.waterGoal = plan.waterGoal;

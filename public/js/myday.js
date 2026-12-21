@@ -1,5 +1,5 @@
 /* ==========================================================================
-   My Sweet Day — daily tracker (water, scoops, movement), "How do I feel
+   Wellness Tracker — daily tracker (water, scoops, movement), "How do I feel
    today?" wellness log, Bae Points & badges, smart refill estimates and the
    wearables section. Everything is saved on this device for now.
    ========================================================================== */
@@ -332,7 +332,7 @@
   window.addEventListener("nb:products", () => { drawScoops(); drawRefill(); });
   window.addEventListener("nb:app", () => { drawStats(); drawPoints(); drawScore(); });
 
-  // "How My Sweet Day works" explainer: shown until dismissed, can be reopened.
+  // "How the Wellness Tracker works" explainer: shown until dismissed, can be reopened.
   const EX_KEY = "nb_myday_explained";
   const ex = $("[data-explain]"), exOpen = $("[data-explain-open]");
   function showExplain(on) { ex.hidden = !on; exOpen.hidden = on; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>My Sweet Day — NutriBae</title>
+  <title>Wellness Tracker — NutriBae</title>
   <meta name="description" content="Track water, your NutriBae, movement and how you feel, earn Bae Points and never run out.">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/tracker.css">
 </head>
 <body data-page="myday" data-app>
   <div id="site-top"></div>
@@ -26,7 +27,7 @@
         <div class="dash__glow" aria-hidden="true"></div>
         <div class="dash__head">
           <div>
-            <p class="dash__eyebrow"><span class="dash__live" aria-hidden="true"></span>My Sweet Day · <span data-today-date></span></p>
+            <p class="dash__eyebrow"><span class="dash__live" aria-hidden="true"></span>Wellness Tracker · <span data-today-date></span></p>
             <h1 class="dash__title" id="dash-title" data-greet>Hello, bae</h1>
             <p class="dash__sub">Your daily wellness dashboard. Track your water, NutriBae and movement, check in with how you feel, and earn Bae Points for every sweet habit.</p>
           </div>
@@ -57,7 +58,7 @@
       <!-- What is this? -->
       <section class="explain" data-explain aria-labelledby="explain-title">
         <div class="explain__head">
-          <h2 id="explain-title">How My Sweet Day works</h2>
+          <h2 id="explain-title">How the Wellness Tracker works</h2>
           <button class="rd-link" type="button" data-explain-close>Got it</button>
         </div>
         <ol class="explain__grid">
@@ -67,10 +68,10 @@
           <li><span class="explain__ico">🔔</span><strong>Never run out</strong><span>We estimate when your NutriBae runs low and can remind you before it does.</span></li>
         </ol>
       </section>
-      <button class="explain-open rd-link" type="button" data-explain-open hidden>How does My Sweet Day work?</button>
+      <button class="explain-open rd-link" type="button" data-explain-open hidden>How does the Wellness Tracker work?</button>
 
       <div class="tabs">
-        <div class="seg" role="group" aria-label="My Sweet Day sections">
+        <div class="seg" role="group" aria-label="Wellness Tracker sections">
           <button type="button" class="seg__btn" data-tab="today"><span aria-hidden="true">📊</span>Today</button>
           <button type="button" class="seg__btn" data-tab="feel"><span aria-hidden="true">💗</span>How I feel</button>
           <button type="button" class="seg__btn" data-tab="points"><span aria-hidden="true">⭐</span>Points</button>
@@ -84,18 +85,18 @@
         <div class="card"><div class="week" data-week></div></div>
 
         <div class="card">
-          <div class="card__head"><h2>Water</h2><p class="card__hint" data-water-count></p></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">💧</span>Water</h2><p class="card__hint" data-water-count></p></div>
           <div class="water" data-water></div>
           <label class="field" style="margin-top:12px;max-width:180px">Daily goal (glasses)<input type="number" inputmode="numeric" min="1" max="20" data-goal></label>
         </div>
 
         <div class="card">
-          <div class="card__head"><h2>My NutriBae today</h2><p class="card__hint">Scoops &amp; capsules</p></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">🥤</span>My NutriBae today</h2><p class="card__hint">Scoops &amp; capsules</p></div>
           <div data-scoops></div>
         </div>
 
         <div class="card">
-          <div class="card__head"><h2>Movement</h2><p class="card__hint" data-move-src></p></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">👟</span>Movement</h2><p class="card__hint" data-move-src></p></div>
           <div class="field-row">
             <label class="field">Steps<input type="number" inputmode="numeric" min="0" max="100000" placeholder="e.g. 6500" data-steps></label>
             <label class="field">Active minutes<input type="number" inputmode="numeric" min="0" max="1440" placeholder="e.g. 30" data-active></label>
@@ -109,7 +110,7 @@
         <div class="card" id="notify" data-notify></div>
 
         <div class="card card--blush">
-          <div class="card__head"><h2>Need ideas?</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">✨</span>Need ideas?</h2></div>
           <div class="rd-actions" style="flex-wrap:wrap">
             <a class="btn" href="recipes.html">Cook something sweet</a>
             <a class="btn btn--ghost" href="swap.html">Sweet Swap a craving</a>
@@ -121,13 +122,13 @@
       <!-- FEEL -->
       <section data-panel="feel" class="day" style="padding:0" hidden>
         <div class="card">
-          <div class="card__head"><h2>How do I feel today?</h2><p class="card__hint" data-feel-saved></p></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">💗</span>How do I feel today?</h2><p class="card__hint" data-feel-saved></p></div>
           <div data-feel></div>
           <label class="field">A note for yourself (optional)<textarea maxlength="500" placeholder="What made today sweet?" data-feel-note></textarea></label>
           <button class="btn btn--block" type="button" data-feel-save style="margin-top:12px">Save today’s check-in</button>
         </div>
         <div class="card">
-          <div class="card__head"><h2>Energy, last 14 days</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">⚡</span>Energy, last 14 days</h2></div>
           <div class="bars" data-energy-bars aria-hidden="true"></div>
           <div class="bars-x" data-energy-x aria-hidden="true"></div>
           <ul class="earn" data-feel-summary style="margin-top:14px"></ul>
@@ -144,11 +145,11 @@
           <p class="card__hint" data-lv-next></p>
         </div>
         <div class="card">
-          <div class="card__head"><h2>Badges</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">🏅</span>Badges</h2></div>
           <ul class="badges" data-badges></ul>
         </div>
         <div class="card">
-          <div class="card__head"><h2>Ways to earn</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">⭐</span>Ways to earn</h2></div>
           <ul class="earn">
             <li><span>Make your Sweet Plan</span><b>+20</b></li>
             <li><span>Cook a recipe in cook mode</span><b>+10</b></li>
@@ -161,7 +162,7 @@
           <p class="fine">Turning points into rewards is coming soon. Your points are saved on this device for now.</p>
         </div>
         <div class="card">
-          <div class="card__head"><h2>History</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">🕓</span>History</h2></div>
           <ul class="hist" data-hist></ul>
         </div>
       </section>
@@ -169,7 +170,7 @@
       <!-- REFILL -->
       <section data-panel="refill" class="day" style="padding:0" hidden>
         <div class="card">
-          <div class="card__head"><h2>Smart refills</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">🔄</span>Smart refills</h2></div>
           <p class="card__hint" style="margin-bottom:6px">We estimate when you’ll run out from the scoops you log, so you can reorder (or adjust your subscription) before you’re empty.</p>
           <div data-refill></div>
           <label class="field" style="margin-top:12px"><span class="sr-only">Track another product</span><select data-refill-add></select></label>
@@ -179,12 +180,12 @@
       <!-- CONNECT -->
       <section data-panel="connect" class="day" style="padding:0" hidden>
         <div class="card">
-          <div class="card__head"><h2>Apple Watch &amp; Fitbit</h2></div>
+          <div class="card__head"><h2><span class="tk-ico" aria-hidden="true">⌚</span>Apple Watch &amp; Fitbit</h2></div>
           <div class="wear">
             <span class="wear__logo" aria-hidden="true">⌚</span>
             <div>
               <strong>Apple Watch · Apple Health</strong>
-              <p>Steps, active minutes and workouts from your Apple Watch will fill in My Sweet Day automatically in the NutriBae iPhone app.</p>
+              <p>Steps, active minutes and workouts from your Apple Watch will fill in your Wellness Tracker automatically in the NutriBae iPhone app.</p>
               <span class="pill">Coming with the iPhone app</span>
             </div>
           </div>

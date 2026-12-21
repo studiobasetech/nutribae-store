@@ -1,7 +1,7 @@
 {
   "name": "NutriBae",
   "short_name": "NutriBae",
-  "description": "Dessert-inspired, plant-based nutrition: recipes, your Sweet Plan, My Sweet Day and the shop.",
+  "description": "Dessert-inspired, plant-based nutrition: recipes, your Sweet Plan, the Wellness Tracker and the shop.",
   "start_url": "/my-day.html?source=app",
   "scope": "/",
   "display": "standalone",

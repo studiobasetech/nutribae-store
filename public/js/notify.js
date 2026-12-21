@@ -1,5 +1,5 @@
 /* ==========================================================================
-   App notifications (Web Push) — the card in My Sweet Day.
+   App notifications (Web Push) — the card in the Wellness Tracker.
    Reminders are sent by netlify/functions/push-daily.js at the person's own
    local time; announcements come from notify.html.
    iPhone: works once NutriBae is added to the Home Screen (iOS 16.4+).

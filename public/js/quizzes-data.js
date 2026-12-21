@@ -54,8 +54,8 @@
         { q: "Do you forget to drink?", opts: [["All the time", "🙈", { starter: 2 }], ["Sometimes", "🤷‍♀️", { steady: 2 }], ["Never", "✅", { pro: 2 }]] },
       ],
       outcomes: {
-        starter: { title: "Sip Starter", text: "Let’s make water easy and tasty. Start with a goal of 6 glasses and let Peach Mango do the convincing.", products: [H.hydration], recipes: [], tip: "Turn on water reminders in My Sweet Day (11am and 3pm).", waterGoal: 6 },
-        steady: { title: "Steady Sipper", text: "You’re doing well. A flavored bottle in the afternoon gets you to 8 without thinking.", products: [H.hydration], recipes: [], tip: "Track your glasses in My Sweet Day to keep your streak.", waterGoal: 8 },
+        starter: { title: "Sip Starter", text: "Let’s make water easy and tasty. Start with a goal of 6 glasses and let Peach Mango do the convincing.", products: [H.hydration], recipes: [], tip: "Turn on water reminders in the Wellness Tracker (11am and 3pm).", waterGoal: 6 },
+        steady: { title: "Steady Sipper", text: "You’re doing well. A flavored bottle in the afternoon gets you to 8 without thinking.", products: [H.hydration], recipes: [], tip: "Track your glasses in the Wellness Tracker to keep your streak.", waterGoal: 8 },
         pro: { title: "Hydration Pro", text: "You move a lot and drink a lot. Electrolytes help you replace what you sweat out.", products: [H.hydration], recipes: [], tip: "Have a Hydration bottle during or after training.", waterGoal: 10 },
       },
     },
@@ -109,7 +109,7 @@
         { q: "When do you crave sweets?", opts: [["With breakfast", "🥞", { bird: 1 }], ["Mid-afternoon", "🍪", { mid: 1 }], ["Late night", "🌙", { owl: 2 }]] },
       ],
       outcomes: {
-        bird: { title: "Early Bird", text: "Morning: probiotic + protein breakfast. Late morning: Energy if you need it. You’re done with caffeine by noon.", products: [H.probiotic, H.vanilla, H.strawberry], recipes: ["birthday-cake-pancakes"], tip: "Set your daily reminder for 8am in My Sweet Day." },
+        bird: { title: "Early Bird", text: "Morning: probiotic + protein breakfast. Late morning: Energy if you need it. You’re done with caffeine by noon.", products: [H.probiotic, H.vanilla, H.strawberry], recipes: ["birthday-cake-pancakes"], tip: "Set your daily reminder for 8am in the Wellness Tracker." },
         mid: { title: "Midday Mover", text: "Easy morning shake, Hydration in your bottle at lunch, Energy for the 3pm slump.", products: [H.vanilla, H.hydration, H.strawberry], recipes: ["berry-vanilla-blast"], tip: "Turn on 11am and 3pm water reminders." },
         owl: { title: "Night Owl", text: "Skip late caffeine. Hydration in the afternoon, a protein dessert at night instead of a sugar rush.", products: [H.hydration, H.chocolate], recipes: ["chocolate-mug-cake", "cookie-dough-bowl"], tip: "Set your daily reminder for the evening." },
       },
@@ -123,7 +123,7 @@
       ],
       outcomes: {
         duo: { title: "Dessert Lovers Duo", text: "Vanilla Birthday Cake + Chocolate Brownie Delight together at 10% off. Never choose again.", products: [H.duo], recipes: ["vanilla-or-chocolate-waffles", "chocolate-chip-cookies"], tip: "Add Subscribe & save for even more off." },
-        sweetday: { title: "Sweet Day Set", text: "Protein, Energy and Hydration: your whole sweet day in one set, 15% off.", products: [H.sweetday], recipes: ["berry-vanilla-blast"], tip: "Track all three in My Sweet Day." },
+        sweetday: { title: "Sweet Day Set", text: "Protein, Energy and Hydration: your whole sweet day in one set, 15% off.", products: [H.sweetday], recipes: ["berry-vanilla-blast"], tip: "Track all three in the Wellness Tracker." },
         single: { title: "Start with one", text: "Start with your favorite protein and Subscribe & save 15%. You can add more anytime.", products: [H.vanilla], recipes: ["birthday-cake-pancakes"], tip: "Not sure which flavor? Take “Find your flavor match”." },
       },
     },
@@ -137,7 +137,7 @@
       ],
       outcomes: {
         balanced: { title: "Balanced Bae", text: "Your habits are on track. A daily probiotic is an easy add with your morning glass of water.", products: [H.probiotic], recipes: [], tip: "Take it at the same time every day so it sticks." },
-        builder: { title: "Habit Builder", text: "Start small: one probiotic capsule each morning and a Hydration bottle to drink more water.", products: [H.probiotic, H.hydration], recipes: [], tip: "Turn on the daily reminder in My Sweet Day." },
+        builder: { title: "Habit Builder", text: "Start small: one probiotic capsule each morning and a Hydration bottle to drink more water.", products: [H.probiotic, H.hydration], recipes: [], tip: "Turn on the daily reminder in the Wellness Tracker." },
       },
     },
   ];

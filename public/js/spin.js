@@ -195,7 +195,7 @@
     const btn = tab.querySelector("[data-spin-open]");
     const hot = !!(bonus && bonus.available);
     tab.classList.toggle("is-hot", hot);
-    btn.textContent = hot ? "Free spin! 🎁" : store.get(KEY_SPUN) ? "My rewards" : "Spin to win";
+    btn.textContent = hot ? "FREE SPIN" : store.get(KEY_SPUN) ? "My rewards" : "Spin to win";
     if (hot) tab.hidden = false;
   }
   const niceDate = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });

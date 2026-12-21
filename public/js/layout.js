@@ -1,3 +1,15 @@
+/* Pixel game font for the FREE SPIN tab */
+(function () {
+  // Extra fonts, each loaded once: pixel (game), Pacifico (bonus spin title), Fredoka (FREE SPIN tab).
+  [["Press+Start+2P", "Press+Start+2P"], ["Pacifico", "Pacifico"], ["Fredoka:wght@600;700", "Fredoka"]].forEach(([fam, key]) => {
+    if ([...document.querySelectorAll('link[href*="fonts.googleapis"]')].some((x) => x.href.includes(key))) return;
+    const l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = `https://fonts.googleapis.com/css2?family=${fam}&display=swap`;
+    document.head.appendChild(l);
+  });
+})();
+
 /* Friendly connection errors */
 (function () {
   const raw = window.fetch && window.fetch.bind(window);
@@ -42,7 +54,7 @@
       { id: "shop", label: "Shop", href: "shop.html", desk: true },
     ] },
     { label: "My NutriBae", items: [
-      { id: "myday", label: "My Sweet Day", href: "my-day.html", desk: true },
+      { id: "myday", label: "Wellness Tracker", href: "my-day.html", desk: true },
       { id: "bakery", label: "Play To Win", href: "bakery.html" },
       { id: "recipes", label: "Recipes", href: "recipes.html", desk: true },
       { id: "plan", label: "Quiz Lab", href: "plan.html" },
@@ -64,7 +76,7 @@
   // App tab bar (phones): on the app pages, and on every page when NutriBae
   // is installed to the home screen.
   const TABS = [
-    { id: "myday", label: "Today", href: "my-day.html", icon: '<path d="M10 17.5s-6.5-4-6.5-8.3A3.6 3.6 0 0 1 10 7a3.6 3.6 0 0 1 6.5 2.2c0 4.3-6.5 8.3-6.5 8.3z"/>' },
+    { id: "myday", label: "Tracker", href: "my-day.html", icon: '<path d="M10 17.5s-6.5-4-6.5-8.3A3.6 3.6 0 0 1 10 7a3.6 3.6 0 0 1 6.5 2.2c0 4.3-6.5 8.3-6.5 8.3z"/>' },
     { id: "recipes", label: "Recipes", href: "recipes.html", icon: '<path d="M4 3.5h9.5a2 2 0 0 1 2 2v11h-9.5a2 2 0 0 1-2-2z"/><path d="M4 14.5a2 2 0 0 1 2-2h9.5"/>' },
     { id: "bakery", label: "Play To Win", href: "bakery.html", icon: '<path d="M4.5 10.5h11l-1.4 7h-8.2z"/><path d="M4 10.5a3 3 0 0 1 1.5-5.6A4 4 0 0 1 10 3a4 4 0 0 1 4.5 1.9 3 3 0 0 1 1.5 5.6"/><path d="M8 13.5v2M12 13.5v2"/>' },
     { id: "plan", label: "Quizzes", href: "plan.html", icon: '<path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/>' },

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NutriBae app — shared state for My Sweet Day, Bae Points, Sweet Plan,
+   NutriBae app — shared state for Wellness Tracker, Bae Points, Sweet Plan,
    recipes (favorites, pantry, cooked) and Sweet Swap.
 
    v1 keeps everything in this browser (localStorage). When customer accounts

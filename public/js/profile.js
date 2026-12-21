@@ -1,6 +1,6 @@
 /* ==========================================================================
    My profile (profile.html): everything a shopper has with NutriBae on this
-   device: orders, coupons, Play To Win, subscription, recipes, My Sweet Day
+   device: orders, coupons, Play To Win, subscription, recipes, Wellness Tracker
    and settings. Data comes from this browser plus /api/order, /api/spin
    and /api/bakery (no passwords; accounts can replace this later).
    ========================================================================== */
@@ -376,7 +376,7 @@
     app && app.toast("Address saved 📍");
   });
 
-  /* ---------- My Sweet Day ---------- */
+  /* ---------- Wellness Tracker ---------- */
   function drawDay() {
     if (!app) { $("[data-pf-day]").innerHTML = ""; return; }
     const lvl = app.level();
