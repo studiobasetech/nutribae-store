@@ -69,26 +69,115 @@
   }
 
   /* ---------- Orders ---------- */
+  const SUPPORT_EMAIL = "hello@example.com"; // TODO: your real support email
+  const STAGES = ["Placed", "Being prepared", "Shipped", "Delivered"];
+  const dateLong = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  let ordersShown = 5;
+
+  function orderCard(o, i) {
+    if (o.error) {
+      return `<li class="pf-order"><div class="pf-order__top"><strong>Order from ${short(o.at)}</strong><span class="pf-pill">Placed</span></div>
+        <p class="pf-muted pf-small">We couldn’t load the details right now. Please try again in a moment.</p></li>`;
+    }
+    const ref = o.orderName ? `Order ${esc(o.orderName)}` : `Order from ${short(o.createdAt)}`;
+    const bad = /Cancelled|Refunded/.test(o.status);
+    const tone = bad ? "is-bad" : o.stage >= 2 ? "is-good" : "";
+    const products = o.items.filter((x) => !x.gift);
+    const buyable = products.filter((x) => x.productId && window.NB_findItem && window.NB_findItem(x.productId));
+    const steps = bad ? "" : `<ol class="pf-track" aria-label="Order progress">${STAGES.map((s, n) => {
+      const when = n === 0 ? o.createdAt : n === 2 ? o.shippedAt : n === 3 ? o.deliveredAt : null;
+      return `<li class="${n <= o.stage ? "is-done" : ""}${n === o.stage ? " is-now" : ""}"><span class="pf-track__dot" aria-hidden="true"></span><b>${s}</b>${when ? `<small>${short(when)}</small>` : ""}</li>`;
+    }).join("")}</ol>`;
+    const eta = o.stage === 2 && o.estimatedDelivery ? `<p class="pf-order__eta">📬 Arrives around <strong>${short(o.estimatedDelivery)}</strong></p>` : "";
+    const note = o.stage === 0 && !bad ? `<p class="pf-order__eta">💗 We got your order! Orders usually ship within a few business days, and tracking shows here as soon as it ships.</p>` : "";
+    const row = (label, val, cls = "") => `<div class="${cls}"><span>${label}</span><span>${val}</span></div>`;
+    const breakdown = [
+      row("Subtotal", money(o.subtotal)),
+      o.discount ? row("Discount", `−${money(o.discount)}`, "is-save") : "",
+      row("Shipping", o.shipping ? money(o.shipping) : "Free"),
+      o.guarantee ? row("Shipping Guarantee", money(o.guarantee)) : "",
+      o.tax ? row("Tax", money(o.tax)) : "",
+      row("Total", money(o.total), "is-total"),
+      o.refunded ? row("Refunded", `−${money(o.refunded)}`, "is-save") : "",
+    ].join("");
+    const addr = o.shipTo ? `${esc(o.shipTo.name)}<br>${esc(o.shipTo.line1)}${o.shipTo.line2 ? `, ${esc(o.shipTo.line2)}` : ""}<br>${esc(o.shipTo.city)}, ${esc(o.shipTo.state)} ${esc(o.shipTo.zip)}` : "";
+    const brand = o.payment ? o.payment.brand.replace(/^\w/, (c) => c.toUpperCase()) : "";
+    const help = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Help with ${o.orderName ? `order ${o.orderName}` : `my order from ${dateLong(o.createdAt)}`}`)}`;
+    const reviewable = o.stage >= 2 ? products.filter((x) => x.productId).slice(0, 1)[0] : null;
+    return `<li class="pf-order">
+      <div class="pf-order__top">
+        <div><strong>${ref}</strong><small class="pf-order__date">${dateLong(o.createdAt)} · ${money(o.total)}${o.test ? " · test order" : ""}</small></div>
+        <span class="pf-pill ${tone}">${esc(o.status)}</span>
+      </div>
+      ${steps}${eta}${note}
+      <ul class="pf-oitems">${o.items.map((x) => `<li>
+        <span class="pf-oitems__img">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" width="56" height="56">` : "💗"}</span>
+        <span class="pf-oitems__name">${esc(x.name)}${x.plan === "sub" ? `<small>Subscribe &amp; Save · monthly</small>` : ""}${x.gift ? `<small>Free gift 🎁</small>` : ""}</span>
+        <span class="pf-oitems__qty">×${x.qty}</span>
+        <span class="pf-oitems__price">${x.total ? money(x.total) : "Free"}</span>
+      </li>`).join("")}</ul>
+      <div class="pf-btns">
+        ${o.tracking.map((t) => t.url ? `<a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">📦 Track package${t.company ? ` · ${esc(t.company)}` : ""}</a>` : `<span class="pf-small">Tracking number: <b>${esc(t.number)}</b></span>`).join("")}
+        ${buyable.length ? `<button class="btn btn--outline" type="button" data-reorder="${i}">↻ Buy again</button>` : ""}
+        ${reviewable ? `<a class="btn btn--outline" href="product.html?handle=${encodeURIComponent(reviewable.productId)}#reviews">⭐ Write a review</a>` : ""}
+      </div>
+      <details class="pf-odetails">
+        <summary>Order details</summary>
+        <div class="pf-odetails__grid">
+          ${addr ? `<div><h4>Shipping to</h4><p>${addr}</p></div>` : ""}
+          ${o.payment ? `<div><h4>Paid with</h4><p>${esc(brand)} •••• ${esc(o.payment.last4)}</p></div>` : ""}
+        </div>
+        <div class="pf-sum">${breakdown}</div>
+        <div class="pf-btns">
+          ${o.receiptUrl ? `<a class="btn btn--outline" href="${esc(o.receiptUrl)}" target="_blank" rel="noopener">🧾 Receipt</a>` : ""}
+          ${o.subscription ? `<a class="btn btn--outline" href="#subscription">Manage subscription</a>` : ""}
+          <a class="btn btn--outline" href="${help}">💬 Get help</a>
+        </div>
+      </details>
+    </li>`;
+  }
+
   async function drawOrders() {
     const box = $("[data-pf-orders]");
     const saved = json("nb_orders", []) || [];
     if (!saved.length) {
-      box.innerHTML = `<div class="pf-empty"><p><strong>No orders on this device yet.</strong> Your orders show up here after you check out, with live shipping status.</p><a class="btn" href="shop.html">Shop now</a></div>`;
+      box.innerHTML = `<div class="pf-empty"><p><strong>No orders yet.</strong> After you check out, your orders show up here with live shipping status, tracking, receipts and one-tap “Buy again”.</p><a class="btn" href="shop.html">Shop now</a></div>`;
       return;
     }
     box.innerHTML = `<p class="pf-muted">Loading your orders…</p>`;
-    const results = await Promise.all(saved.slice(0, 10).map((o) => fetch(`/api/order?session_id=${encodeURIComponent(o.id)}`).then((r) => (r.ok ? r.json() : { id: o.id, at: o.at, error: true })).catch(() => ({ id: o.id, at: o.at, error: true }))));
+    const results = await Promise.all(saved.slice(0, 20).map((o) => fetch(`/api/order?session_id=${encodeURIComponent(o.id)}`).then((r) => (r.ok ? r.json() : { id: o.id, at: o.at, error: true })).catch(() => ({ id: o.id, at: o.at, error: true }))));
     data.orders = results;
-    box.innerHTML = `<ul class="pf-orders">${results.map((o) => {
-      if (o.error) return `<li class="pf-order"><div class="pf-order__top"><strong>Order from ${short(o.at)}</strong><span class="pf-pill">Placed</span></div><p class="pf-muted pf-small">Details will show here soon.</p></li>`;
-      const tone = /Shipped/.test(o.status) ? "is-good" : "";
-      return `<li class="pf-order">
-        <div class="pf-order__top"><strong>${o.orderName ? `Order ${esc(o.orderName)}` : `Order from ${short(o.createdAt)}`}</strong><span class="pf-pill ${tone}">${esc(o.status)}</span></div>
-        <p class="pf-muted pf-small">${short(o.createdAt)} · ${money(o.total)}${o.subscription ? " · Subscribe & Save" : ""}</p>
-        <ul class="pf-order__items">${o.items.map((i) => `<li>${esc(i.name)}${i.qty > 1 ? ` × ${i.qty}` : ""}</li>`).join("")}</ul>
-        ${o.tracking && o.tracking.length ? `<div class="pf-btns">${o.tracking.map((t) => t.url ? `<a class="btn btn--outline" href="${esc(t.url)}" target="_blank" rel="noopener">Track package${t.company ? ` (${esc(t.company)})` : ""}</a>` : `<span class="pf-small">Tracking: ${esc(t.number)}</span>`).join("")}</div>` : ""}
-      </li>`;
-    }).join("")}</ul>`;
+    const ok = results.filter((o) => !o.error);
+    const saving = ok.reduce((n, o) => n + (o.discount || 0), 0);
+    const open = ok.filter((o) => o.stage < 3 && !/Cancelled|Refunded/.test(o.status)).length;
+    const render = () => {
+      box.innerHTML = `
+        <ul class="pf-ostats">
+          <li><strong>${results.length}</strong><small>${results.length === 1 ? "Order" : "Orders"}</small></li>
+          <li><strong>${open}</strong><small>On the way</small></li>
+          ${saving > 0 ? `<li><strong>${money(saving)}</strong><small>Saved with codes</small></li>` : `<li><strong>${money(ok.reduce((n, o) => n + (o.total || 0), 0))}</strong><small>Total</small></li>`}
+        </ul>
+        <ul class="pf-orders">${results.slice(0, ordersShown).map(orderCard).join("")}</ul>
+        ${results.length > ordersShown ? `<button class="btn btn--outline btn--block" type="button" data-more-orders>Show older orders (${results.length - ordersShown})</button>` : ""}
+        <p class="pf-muted pf-small pf-ohelp">Questions about an order? Open <b>Order details → Get help</b> and we’ll answer by email.</p>`;
+    };
+    render();
+    box.onclick = (e) => {
+      const more = e.target.closest("[data-more-orders]");
+      if (more) { ordersShown += 10; render(); return; }
+      const re = e.target.closest("[data-reorder]");
+      if (!re || !window.NB_cart) return;
+      const o = results[+re.dataset.reorder];
+      let added = 0;
+      for (const x of o.items) {
+        if (x.gift || !x.productId || !window.NB_findItem(x.productId)) continue;
+        window.NB_cart.add(x.productId, x.qty, x.plan === "sub" ? "sub" : "once");
+        added++;
+      }
+      if (added) { re.textContent = "✓ Added to your cart"; window.NB_openDrawer && window.NB_openDrawer("cart-drawer"); }
+      else re.textContent = "These items aren’t available right now";
+      re.disabled = true;
+    };
   }
 
   /* ---------- Coupons (wheel + Play To Win) ---------- */

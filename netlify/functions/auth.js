@@ -120,9 +120,15 @@ exports.handler = async (event) => {
     if (a === "reset-start") {
       // Same answer whether or not the email exists (no account fishing).
       const generic = json(200, { ok: true, message: `If there’s an account for ${mail}, we sent a 6-digit code. It’s valid for ${PW.RESET_MIN} minutes.` });
-      if (!email.configured()) return json(503, { error: "Password reset by email isn’t set up yet. Please email us and we’ll help you." });
+      const devMode = process.env.NETLIFY_DEV === "true"; // running on your Mac (npm run dev)
+      if (!email.configured() && !devMode) return json(503, { error: "Password reset by email isn’t set up yet. Please email us and we’ll help you." });
       if (!user) return generic;
       const code = await PW.newResetCode(s, eh);
+      if (!email.configured()) {
+        // Testing on your Mac before emails are connected: the code shows in the store terminal.
+        console.log(`\n  PASSWORD RESET CODE for ${mail}: ${code}  (shown here because emails aren't connected yet)\n`);
+        return generic;
+      }
       await email.send({
         to: mail,
         subject: `Your NutriBae code: ${code}`,
