@@ -9,6 +9,7 @@
         notification 10 days later asking for a review.
    GET  ?unsub=<token>        one-click unsubscribe from reminder emails.
    ========================================================================== */
+require("../lib/env-fix");
 const Stripe = require("stripe");
 const R = require("../lib/reminders");
 const push = require("../lib/push-store");

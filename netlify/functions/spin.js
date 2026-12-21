@@ -18,6 +18,7 @@
    that expires in 30 days. Entries are kept in Netlify Blobs ("spin-entries").
    The Stripe key needs Coupons: Write and Promotion Codes: Write.
    ========================================================================== */
+require("../lib/env-fix");
 const crypto = require("crypto");
 const Stripe = require("stripe");
 const { getStore, connectLambda } = require("@netlify/blobs");

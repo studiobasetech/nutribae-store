@@ -6,6 +6,7 @@
    Only someone who has the order's checkout id (saved on their device or in
    their account by the thank-you page) can look it up.
    ========================================================================== */
+require("../lib/env-fix");
 const Stripe = require("stripe");
 const shopify = require("../lib/shopify");
 

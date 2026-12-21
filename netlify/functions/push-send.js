@@ -4,6 +4,7 @@
    Body: { title, body, url, test }  → sends to everyone who turned on
    "Deals & new flavors" (or only to the device in `test`).
    ========================================================================== */
+require("../lib/env-fix");
 const crypto = require("crypto");
 const { store, all } = require("../lib/push-store");
 const webpush = require("../lib/webpush");

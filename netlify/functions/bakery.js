@@ -10,6 +10,7 @@
    POST a=claim     { option, address? } → free treat (next order, or ships now)
    POST a=redeem    { tier }       sprinkles → one-time Stripe coupon
    ========================================================================== */
+require("../lib/env-fix");
 const B = require("../lib/bakery");
 const { createCode } = require("../lib/promo");
 const shopify = require("../lib/shopify");

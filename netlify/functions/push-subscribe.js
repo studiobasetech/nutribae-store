@@ -4,6 +4,7 @@
      POST { subscription, prefs, tz, refills } → saves / updates this device
      DELETE { endpoint } → turns notifications off for this device
    ========================================================================== */
+require("../lib/env-fix");
 const { store, keyFor } = require("../lib/push-store");
 
 function json(statusCode, body) {

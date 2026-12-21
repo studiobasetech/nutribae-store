@@ -11,6 +11,7 @@
    Subscriptions: Write, Invoices: Read and Products: Read.
    ========================================================================== */
 
+require("../lib/env-fix");
 const Stripe = require("stripe");
 const local = require("../../public/js/products.js");
 const shopify = require("../lib/shopify");

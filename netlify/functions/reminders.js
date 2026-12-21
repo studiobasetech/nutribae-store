@@ -7,6 +7,7 @@
    3. Review reminders: a push 10 days after an order.
    Honest messages only: no fake countdowns or "only 2 left".
    ========================================================================== */
+require("../lib/env-fix");
 const R = require("../lib/reminders");
 const pushStore = require("../lib/push-store");
 const webpush = require("../lib/webpush");

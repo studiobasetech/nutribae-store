@@ -6,6 +6,7 @@
    public/js/products.js.
    ========================================================================== */
 
+require("../lib/env-fix");
 const shopify = require("../lib/shopify");
 
 exports.handler = async () => {

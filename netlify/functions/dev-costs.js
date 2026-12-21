@@ -1,5 +1,6 @@
 /* Local-only helper: product price vs. cost per item from Shopify, used to
    balance the game rewards. Only answers under `netlify dev`. */
+require("../lib/env-fix");
 const shopify = require("../lib/shopify");
 exports.handler = async () => {
   if (process.env.NETLIFY_DEV !== "true") return { statusCode: 404, body: "Not found" };

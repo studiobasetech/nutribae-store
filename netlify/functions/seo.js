@@ -3,6 +3,7 @@
    they keep working when the domain changes). Product pages come from
    Shopify, or the backup list if Shopify can't be reached.
    ========================================================================== */
+require("../lib/env-fix");
 const shopify = require("../lib/shopify");
 const local = require("../../public/js/products.js");
 

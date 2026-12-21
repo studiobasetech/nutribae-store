@@ -15,6 +15,7 @@
    POST a=sync   { data }                      → saves this device's merged data
    POST a=delete                               → deletes the account
    ========================================================================== */
+require("../lib/env-fix");
 const A = require("../lib/auth");
 const PW = require("../lib/passwords");
 const email = require("../lib/email");

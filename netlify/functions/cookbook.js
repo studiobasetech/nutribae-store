@@ -6,6 +6,7 @@
      ?t=<token>&get=pdf             → the Wellness Made Sweet PDF
    The PDF lives in netlify/assets (not public), so only customers can get it.
    ========================================================================== */
+require("../lib/env-fix");
 const fs = require("fs");
 const path = require("path");
 const Stripe = require("stripe");

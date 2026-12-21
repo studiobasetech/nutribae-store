@@ -6,6 +6,7 @@
    by Stripe at checkout, so the cart's number is only a preview.
    The Stripe key needs Promotion Codes: Read and Coupons: Read.
    ========================================================================== */
+require("../lib/env-fix");
 const Stripe = require("stripe");
 
 function json(statusCode, body) {

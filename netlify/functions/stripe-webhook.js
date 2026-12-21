@@ -17,6 +17,7 @@
    checkout.session.expired, invoice.paid.
    ========================================================================== */
 
+require("../lib/env-fix");
 const Stripe = require("stripe");
 const cookbook = require("../lib/cookbook");
 const bakery = require("../lib/bakery");

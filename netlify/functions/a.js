@@ -3,6 +3,7 @@
    POST { t, p, r, d, s, id, first, new }  → saves one visit or event (from js/analytics.js)
    GET  ?days=7|30|90   header x-admin-key: <STATS_KEY>  → totals for stats.html
    ========================================================================== */
+require("../lib/env-fix");
 const crypto = require("crypto");
 const A = require("../lib/analytics");
 

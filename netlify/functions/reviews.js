@@ -8,6 +8,7 @@
    View API tokens → Private token) and SHOPIFY_SHOP. Server side only.
    ========================================================================== */
 
+require("../lib/env-fix");
 const shopify = require("../lib/shopify");
 
 const API = "https://api.judge.me/api/v1";

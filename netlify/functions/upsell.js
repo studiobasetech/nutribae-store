@@ -8,6 +8,7 @@
    Stripe key needs: Checkout Sessions read, PaymentIntents write,
    Customers read, Subscriptions read.
    ========================================================================== */
+require("../lib/env-fix");
 const Stripe = require("stripe");
 const shopify = require("../lib/shopify");
 const local = require("../../public/js/products.js");

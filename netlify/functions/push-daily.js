@@ -6,6 +6,7 @@
    - refill alert on the "reorder by" date My Sweet Day worked out
    - Monday 11am: weekly free spin on the wheel
    ========================================================================== */
+require("../lib/env-fix");
 const { store, all } = require("../lib/push-store");
 const webpush = require("../lib/webpush");
 
