@@ -1329,3 +1329,8 @@ body.srch-open { overflow: hidden; }
 /* Hero: keep it exactly page-wide (aspect-ratio + min-height was pushing it wider than the screen) */
 .hero { width: 100%; }
 @media (max-width: 899px) { .pdp__badges { flex-wrap: wrap; justify-content: center; } .pdp__desc .pdp__badges img { height: 52px; max-width: 22%; min-width: 0; } }
+/* Computer: the top bar spans the full width, so the logo sits in the left corner
+   (next to the menu button) when the sidebar is closed, and the icons sit in the right corner. */
+@media (min-width: 1024px) {
+  .site-header__inner { max-width: none; padding-left: 16px; padding-right: 20px; }
+}
