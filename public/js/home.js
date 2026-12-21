@@ -99,17 +99,8 @@ if (promo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "
         <p class="pc-card__rating" data-pc-rating="${esc(p.id)}" hidden></p>
         <p class="pc-card__price">${window.NB_formatPrice(p.price)} <small>or ${window.NB_formatPrice(window.NB_linePrice(p, "sub"))}/mo subscribed</small></p>
         ${p.available === false ? `<button class="btn btn--block" type="button" disabled>Sold out</button>` : `<button class="btn btn--block" type="button" data-add-to-cart="${esc(p.id)}">Add to cart</button>`}
-      </article>`).concat(bundles.map((b) => `
-      <article class="pc-card pc-card--bundle">
-        <a class="pc-card__media pc-card__media--bundle" href="shop.html#bundles">
-          ${b.parts.map((x) => (x.image ? `<img src="${esc(thumb(x.image))}" alt="" loading="lazy">` : "")).join("")}
-          <span class="pc-card__tag pc-card__tag--save">Save ${Math.round(b.discount * 100)}%</span>
-        </a>
-        <h3 class="pc-card__name"><a href="shop.html#bundles">${esc(b.name)}</a></h3>
-        <p class="pc-card__sub">${esc(b.tagline)}</p>
-        <p class="pc-card__price">${window.NB_formatPrice(b.price)} <s>${window.NB_formatPrice(b.compareAt)}</s></p>
-        ${b.available ? `<button class="btn btn--block" type="button" data-add-to-cart="${esc(b.id)}">Add bundle</button>` : `<button class="btn btn--block" type="button" disabled>Sold out</button>`}
-      </article>`));
+      </article>`);
+    renderBundles(bundles);
     track.innerHTML = cards.join("");
     window.NB_paintFavs && window.NB_paintFavs();
     dots.innerHTML = cards.map((_, i) => `<i class="${i === 0 ? "is-on" : ""}"></i>`).join("");
@@ -120,6 +111,25 @@ if (promo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "
         if (r && r.total) { el.innerHTML = `${window.NB_stars(r.average, 14)} <span>${r.average.toFixed(1)} (${r.total})</span>`; el.hidden = false; }
       });
     });
+  }
+
+  // "Better together" bundles row right under the lineup (same cards as the Shop page)
+  function renderBundles(bundles) {
+    const box = document.querySelector("[data-home-bundles]");
+    const list = box && box.querySelector("[data-bundle-grid]");
+    if (!list) return;
+    box.hidden = !bundles.length;
+    list.innerHTML = bundles.map((b) => `
+      <li class="bundle-card">
+        <a class="bundle-card__media" href="shop.html#bundles" aria-label="${esc(b.name)}">
+          ${b.parts.map((x) => (x.image ? `<img src="${esc(thumb(x.image))}" alt="" loading="lazy">` : "")).join("")}
+        </a>
+        <span class="bundle-card__save">Save ${Math.round(b.discount * 100)}%</span>
+        <h3 class="bundle-card__name">${esc(b.name)}</h3>
+        <p class="bundle-card__tag">${esc(b.tagline)}</p>
+        <p class="bundle-card__price">${window.NB_formatPrice(b.price)} <s aria-label="Regular price ${window.NB_formatPrice(b.compareAt)}">${window.NB_formatPrice(b.compareAt)}</s></p>
+        ${b.available ? `<button class="btn" type="button" data-add-to-cart="${esc(b.id)}">Add bundle to cart</button>` : `<button class="btn" type="button" disabled>Sold out</button>`}
+      </li>`).join("");
   }
 
   const step = () => { const c = track.querySelector(".pc-card"); return c ? c.getBoundingClientRect().width + 16 : 300; };

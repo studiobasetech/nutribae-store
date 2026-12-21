@@ -1499,3 +1499,4 @@ body.srch-open { overflow: hidden; }
 @media (min-width: 900px) { .bundles__head p { display: block; } }
 .bundles__swipe { display: none; } @media (max-width: 899px) { .bundles__swipe { display: inline; } }
 @media (min-width: 700px) { .shop-perks { gap: 8px 22px; font-size: 13px; } }
+.bundles--home { margin-top: 8px; margin-bottom: 56px; }
