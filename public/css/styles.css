@@ -1442,7 +1442,8 @@ body.srch-open { overflow: hidden; }
 .shop-hero__cta { box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .shop-hero__cta2 { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
 @media (min-width: 900px) {
-  .shop-hero { min-height: min(46vw, 600px); }
+  .shop-hero { min-height: min(56vw, 720px); }
+  .shop-hero__photo { object-position: center 35%; } /* keep her face and the jars in frame */
 }
 .shop-perks { list-style: none; margin: 0; padding: 14px var(--gutter); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; background: #FFF3F9; font-size: 14px; color: #000; }
 .shop-perks li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
@@ -1499,4 +1500,25 @@ body.srch-open { overflow: hidden; }
 @media (min-width: 900px) { .bundles__head p { display: block; } }
 .bundles__swipe { display: none; } @media (max-width: 899px) { .bundles__swipe { display: inline; } }
 @media (min-width: 700px) { .shop-perks { gap: 8px 22px; font-size: 13px; } }
-.bundles--home { margin-top: 8px; margin-bottom: 56px; }
+.bundles--home { margin-top: 8px; margin-bottom: 0; }
+.bundles--home + .feature-row { padding-top: 28px; }
+@media (min-width: 900px) { .bundles--home + .feature-row { padding-top: 36px; } }
+/* ---------- Layout polish ---------- */
+/* Swipe rows: no grey scrollbar line under the cards */
+.bundle-grid, .pc__track { scrollbar-width: none; }
+.bundle-grid::-webkit-scrollbar, .pc__track::-webkit-scrollbar { display: none; }
+/* Spin tab on phones/tablets: slides away while scrolling down so it never covers text */
+.spin-tab { transition: transform .3s ease, opacity .3s ease, left .25s ease; }
+.spin-tab.is-tucked { opacity: 0; pointer-events: none; }
+@media (max-width: 1023px) { .spin-tab.is-tucked { transform: translateX(-110%); } }
+@media (min-width: 1024px) { .spin-tab.is-tucked { transform: translate(-110%, -50%); } }
+/* Product description: tidy spacing + "Read more" fold */
+.pdp__desc p { margin: 0 0 10px; }
+.pdp__desc.is-folded { max-height: 300px; overflow: hidden; position: relative; }
+.pdp__desc.is-folded::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(rgba(255,255,255,0), #fff); pointer-events: none; }
+.pdp__more { align-self: flex-start; margin: 4px 0 8px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Home hero on computers: leave room so the 6 benefits (Plant-Based … Non-GMO) show fully on first load */
+@media (min-width: 900px) {
+  .hero { aspect-ratio: auto; height: clamp(420px, calc(100vh - 272px), 820px); min-height: 0; max-height: none; }
+  .benefits.benefits--top { padding-top: 26px; padding-bottom: 20px; }
+}

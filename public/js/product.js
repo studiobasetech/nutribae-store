@@ -99,6 +99,7 @@
       </div>`;
 
     groupBadges(root.querySelector(".pdp__desc"));
+    tidyDesc(root.querySelector(".pdp__desc"));
 
     // Gallery
     const main = root.querySelector("[data-main-img]");
@@ -392,3 +393,27 @@
   if (window.NB_productsLoaded) start();
   else window.addEventListener("nb:products", start, { once: true });
 })();
+
+
+/* Long Shopify descriptions: drop the empty spacer lines and fold the text
+   behind "Read more" so the page stays short and clean. */
+function tidyDesc(box) {
+  if (!box) return;
+  box.querySelectorAll("p").forEach((el) => { if (!el.textContent.trim() && !el.querySelector("img")) el.remove(); });
+  requestAnimationFrame(() => {
+    if (box.scrollHeight < 420) return;
+    box.classList.add("is-folded");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pdp__more";
+    btn.textContent = "Read more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = box.classList.toggle("is-folded") === false;
+      btn.textContent = open ? "Show less" : "Read more";
+      btn.setAttribute("aria-expanded", String(open));
+      if (!open) box.scrollIntoView({ block: "nearest" });
+    });
+    box.after(btn);
+  });
+}

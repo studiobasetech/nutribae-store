@@ -452,3 +452,25 @@
     setTimeout(() => { store.set("nb_spin_seen", "1"); openModal(); }, AUTO_OPEN_AFTER_MS);
   }
 })();
+
+/* Tuck the Spin tab away while scrolling down, bring it back on scroll up. */
+(function () {
+  let lastY = window.scrollY;
+  let ticking = false;
+  let down = 0, up = 0;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const tab = document.querySelector("[data-spin-tab]");
+      const y = window.scrollY;
+      if (y > lastY) { down += y - lastY; up = 0; } else if (y < lastY) { up += lastY - y; down = 0; }
+      if (tab) {
+        if (down > 30 && y > 200) tab.classList.add("is-tucked");
+        else if (up > 30 || y <= 200) tab.classList.remove("is-tucked");
+      }
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
