@@ -17,7 +17,7 @@
     name: "Plant-Based Vanilla Birthday Cake Protein Powder",
     shortName: "Vanilla Birthday Cake Protein",
     category: "Protein",
-    price: null, // TODO: your price, e.g. 44.99
+    price: 54.9, // fallback only; the live price comes from Shopify
     size: "29.4 oz (833 g)",
     image: "assets/images/vanilla-birthday-cake.jpg",
     description:
@@ -28,7 +28,7 @@
     name: "Plant-Based Chocolate Brownie Delight Protein Powder",
     shortName: "Chocolate Brownie Delight Protein",
     category: "Protein",
-    price: null, // TODO
+    price: 54.9, // fallback only; the live price comes from Shopify
     size: "29.4 oz (833 g)",
     image: "assets/images/chocolate-brownie-delight.jpg",
     description:
@@ -39,7 +39,7 @@
     name: "Energy Powder — Strawberry Shortcake",
     shortName: "Strawberry Shortcake Energy",
     category: "Energy",
-    price: null, // TODO
+    price: 34.99, // fallback only; the live price comes from Shopify
     size: "4.9 oz (140 g)",
     image: "assets/images/energy-strawberry-shortcake.jpg",
     description: "Clean energy, mental focus and lasting endurance in a strawberry shortcake flavor.",
@@ -49,9 +49,9 @@
     name: "Energy Powder (Cotton Candy)",
     shortName: "Cotton Candy Energy",
     category: "Energy",
-    price: null, // TODO
+    price: 34.99, // fallback only; the live price comes from Shopify
     size: "4.94 oz (140 g)",
-    image: null, // TODO: add assets/images/energy-cotton-candy.jpg
+    image: "https://cdn.shopify.com/s/files/1/0934/0384/0847/files/1797819764022-generated-label-image-0.jpg?v=1797819815",
     description:
       "Tired of the highs and lows from traditional energy drinks? Discover a balanced boost with our Energy Powder, a great-tasting sugar-free formula crafted for a smooth, sustained lift in energy and focus. Whether you're gearing up for an intense workout, a marathon gaming session, or a demanding day at the office, our Energy Powder is here to support you.*",
     details: [
@@ -95,7 +95,7 @@
     name: "Hydration Powder (Peach Mango)",
     shortName: "Peach Mango Hydration",
     category: "Hydration",
-    price: null, // TODO
+    price: 34.99, // fallback only; the live price comes from Shopify
     size: "4.9 oz (140 g)", // from the jar label (product sheet says 5.71 oz / 162 g, confirm)
     image: "assets/images/hydration-peach-mango.jpg",
     description:
@@ -199,6 +199,18 @@
       ],
       discount: 0.15,
     },
+  {
+    id: "probiotic-20-billion",
+    name: "Probiotic 20 Billion",
+    shortName: "Probiotic 20 Billion",
+    category: "Gut health",
+    price: 19.95, // fallback only; the live price comes from Shopify
+    size: "30 capsules",
+    image: "https://cdn.shopify.com/s/files/1/0934/0384/0847/files/1794937332852-generated-label-image-0.jpg?v=1794937767",
+    description: "A blend of 13 probiotic strains, including L. acidophilus, L. rhamnosus and B. lactis, in a vegetable capsule. One capsule a day; each bottle is a one-month supply.*",
+    disclaimer:
+      "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  },
   ];
 
   // Spend more, save more: a % off single products bought one time (bundles
