@@ -14,12 +14,15 @@ const API_VERSION = "2026-10";
 
 let cachedToken = null; // { token, expiresAt }
 
+// Read a setting without stray spaces, line breaks or quotes (easy to paste by accident).
+const env = (k) => String(process.env[k] || "").trim().replace(/^["']|["']$/g, "").trim();
+
 function isConfigured() {
-  return Boolean(process.env.SHOPIFY_SHOP && process.env.SHOPIFY_CLIENT_ID && process.env.SHOPIFY_CLIENT_SECRET);
+  return Boolean(env("SHOPIFY_SHOP") && env("SHOPIFY_CLIENT_ID") && env("SHOPIFY_CLIENT_SECRET"));
 }
 
 function shopHost() {
-  return `${process.env.SHOPIFY_SHOP}.myshopify.com`;
+  return `${env("SHOPIFY_SHOP").replace(/\.myshopify\.com.*$/i, "").replace(/^https?:\/\//i, "")}.myshopify.com`;
 }
 
 // Tokens last 24 hours. We cache one and get a fresh one a few minutes early.
@@ -30,11 +33,16 @@ async function getToken() {
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       grant_type: "client_credentials",
-      client_id: process.env.SHOPIFY_CLIENT_ID,
-      client_secret: process.env.SHOPIFY_CLIENT_SECRET,
+      client_id: env("SHOPIFY_CLIENT_ID"),
+      client_secret: env("SHOPIFY_CLIENT_SECRET"),
     }),
   });
-  if (!res.ok) throw new Error(`Shopify token request failed (${res.status})`);
+  if (!res.ok) {
+    // Shopify's own explanation (never contains the secret), to make setup problems clear in the logs.
+    let why = "";
+    try { why = (await res.text()).replace(/\s+/g, " ").slice(0, 200); } catch { /* ignore */ }
+    throw new Error(`Shopify token request failed (${res.status}) ${why}`.trim());
+  }
   const data = await res.json();
   cachedToken = {
     token: data.access_token,

@@ -1395,3 +1395,20 @@ body.srch-open { overflow: hidden; }
   .shop-hero__inner { width: 46%; padding: 40px 32px 0 0; }
   .shop-hero__sub { font-size: 15px; line-height: 21px; max-width: 26ch; }
 }
+
+/* ---------- Product page: sticky Add to cart bar (phones & small tablets) ---------- */
+.pdp-sticky { display: none; }
+@media (max-width: 899px) {
+  .pdp-sticky { position: fixed; z-index: 45; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 20px;
+    background: rgba(255,255,255,.96); border: 1px solid #F3E4EC; box-shadow: 0 14px 34px -12px rgba(17,17,17,.35); backdrop-filter: blur(10px);
+    transform: translateY(140%); opacity: 0; pointer-events: none; transition: transform .3s ease, opacity .3s ease; }
+  .pdp-sticky.is-on { transform: none; opacity: 1; pointer-events: auto; }
+  body.has-tabbar .pdp-sticky { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .pdp-sticky img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: #FFF3F9; flex: none; }
+  .pdp-sticky__txt { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+  .pdp-sticky__txt strong { font-size: 13.5px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pdp-sticky__txt span { font-size: 12.5px; color: #111; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pdp-sticky__btn { flex: none; min-height: 44px; padding: 0 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pdp-sticky { transition: none; } }

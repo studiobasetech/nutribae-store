@@ -30,7 +30,9 @@
     </div>`;
   }
 
+  let currentP = null;
   function render(p) {
+    currentP = p;
     document.title = `${p.name} — NutriBae`;
     const imgs = (p.images && p.images.length ? p.images : (p.image ? [{ url: p.image, alt: p.name }] : []));
     const thumbs = imgs.length > 1
@@ -123,6 +125,98 @@
     loadReviews(p);
     setupWriteReview(p);
     window.NB_paintFavs && window.NB_paintFavs();
+    if (add) stickyBuy(p, () => qty);
+    addProductData(p);
+  }
+
+  /* ---------- Google product info (structured data): name, photos, price, stock, free shipping ---------- */
+  function addProductData(p, rating) {
+    const old = document.querySelector("script[data-product-ld]");
+    if (old) old.remove();
+    const url = `${location.origin}/product.html?handle=${encodeURIComponent(p.id)}`;
+    const abs = (u) => (u ? new URL(u, location.origin).href : null);
+    const images = [...new Set([p.image, ...((p.images || []).map((im) => im.url))].filter(Boolean).map(abs))].slice(0, 8);
+    const text = (p.description || (p.descriptionHtml || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 4900);
+    const data = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: p.name,
+      sku: p.id,
+      brand: { "@type": "Brand", name: "NutriBae" },
+      image: images,
+      description: text || undefined,
+      category: p.category || undefined,
+      url,
+      offers: p.price == null ? undefined : {
+        "@type": "Offer",
+        url,
+        priceCurrency: "USD",
+        price: Number(p.price).toFixed(2),
+        availability: p.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        seller: { "@type": "Organization", name: "NutriBae" },
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" },
+            transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 4, unitCode: "DAY" },
+          },
+        },
+      },
+      // Only real Judge.me reviews, and only once there are some.
+      aggregateRating: rating && rating.total ? { "@type": "AggregateRating", ratingValue: Number(rating.average).toFixed(1), reviewCount: rating.total } : undefined,
+    };
+    const sc = document.createElement("script");
+    sc.type = "application/ld+json";
+    sc.setAttribute("data-product-ld", "");
+    sc.textContent = JSON.stringify(data);
+    document.head.appendChild(sc);
+    // Share previews (WhatsApp, iMessage, Instagram…) for this product
+    const meta = (prop, val) => { if (!val) return; let m = document.querySelector(`meta[property="${prop}"]`); if (!m) { m = document.createElement("meta"); m.setAttribute("property", prop); document.head.appendChild(m); } m.setAttribute("content", val); };
+    meta("og:title", `${p.name} — NutriBae`); meta("og:image", images[0]); meta("og:url", url); meta("og:type", "product");
+    let d = document.querySelector('meta[name="description"]');
+    if (!d) { d = document.createElement("meta"); d.name = "description"; document.head.appendChild(d); }
+    if (text) d.content = text.slice(0, 155);
+  }
+
+  /* ---------- Phones: sticky "Add to cart" bar once the main button scrolls away ---------- */
+  function stickyBuy(p, getQty) {
+    const buy = root.querySelector(".pdp__buy");
+    if (!buy || document.querySelector("[data-sticky-buy]")) return;
+    const img = p.image || (p.images && p.images[0] && p.images[0].url);
+    const small = (u) => (u && /cdn\.shopify\.com/.test(u) ? u + (u.includes("?") ? "&" : "?") + "width=120" : u);
+    const bar = document.createElement("div");
+    bar.className = "pdp-sticky";
+    bar.setAttribute("data-sticky-buy", "");
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = `
+      ${img ? `<img src="${esc(small(img))}" alt="" width="44" height="44">` : ""}
+      <span class="pdp-sticky__txt"><strong>${esc(p.shortName || p.name)}</strong><span data-sticky-price></span></span>
+      <button class="btn pdp-sticky__btn" type="button" tabindex="-1">Add to cart</button>`;
+    document.body.appendChild(bar);
+    const priceEl = bar.querySelector("[data-sticky-price]");
+    const plan = () => root.querySelector('input[name="plan"]:checked')?.value || "once";
+    const paint = () => {
+      const pl = plan();
+      priceEl.textContent = pl === "sub" ? `${window.NB_formatPrice(window.NB_linePrice(p, "sub"))} · Subscribe & save` : window.NB_formatPrice(p.price);
+    };
+    paint();
+    root.querySelectorAll('input[name="plan"]').forEach((r) => r.addEventListener("change", paint));
+    bar.querySelector("button").addEventListener("click", () => {
+      window.NB_cart.add(p.id, getQty(), plan());
+      window.NB_openDrawer && window.NB_openDrawer("cart-drawer");
+    });
+    // Show only after the main Add to cart button has scrolled up out of view.
+    const io = new IntersectionObserver(([en]) => {
+      const show = !en.isIntersecting && en.boundingClientRect.top < 0;
+      bar.classList.toggle("is-on", show);
+      bar.setAttribute("aria-hidden", String(!show));
+      bar.querySelector("button").tabIndex = show ? 0 : -1;
+    });
+    io.observe(buy);
   }
 
   // The Shopify description has the certification icons (Gluten-free, Vegan…)
@@ -164,6 +258,7 @@
       box.innerHTML = `<p class="reviews__empty">No reviews yet. Bought this? Be the first to share how it tastes.</p>`;
       return;
     }
+    if (currentP) addProductData(currentP, s);
     if (link) {
       link.innerHTML = `${stars(s.average, 16)} <span>${s.average.toFixed(1)} · ${s.total.toLocaleString("en-US")} reviews</span>`;
       link.hidden = false;

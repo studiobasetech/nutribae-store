@@ -267,6 +267,12 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
+  // Private analytics on every page (no cookies).
+  if (!document.querySelector('script[src="js/analytics.js"]')) {
+    const an = document.createElement("script");
+    an.src = "js/analytics.js";
+    document.head.appendChild(an);
+  }
   // Customer accounts (Google / Apple sign-in) on every page.
   if (!document.querySelector('script[src="js/auth.js"]')) {
     const as = document.createElement("script");

@@ -32,6 +32,22 @@
 
 # Friendly URLs for the functions
 [[redirects]]
+  from = "/api/a"
+  to = "/.netlify/functions/a"
+  status = 200
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/seo"
+  status = 200
+
+[[redirects]]
+  from = "/robots.txt"
+  to = "/.netlify/functions/seo"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/products"
   to = "/.netlify/functions/products"
   status = 200

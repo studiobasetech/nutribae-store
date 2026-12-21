@@ -21,6 +21,8 @@ const Stripe = require("stripe");
 const cookbook = require("../lib/cookbook");
 const bakery = require("../lib/bakery");
 const shopify = require("../lib/shopify");
+const analytics = require("../lib/analytics");
+let webhookEvent = null;
 const reminders = require("../lib/reminders");
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-10-28.endive" });
@@ -142,6 +144,15 @@ async function fulfillCheckout(sessionId) {
   }
 
   console.log("NEW ORDER", JSON.stringify({ session: session.id, email: customer.email, name, lines: allLines.length, total: session.amount_total / 100 }));
+
+  // Analytics: count the sale once (real payments only; test payments too while on your Mac).
+  if (LIVE || process.env.NETLIFY_DEV === "true") {
+    try {
+      const an = analytics.db(webhookEvent);
+      const day = analytics.dayOf();
+      await an.setJSON(`h/${day}/purchase-${session.id}`, { t: "purchase", at: Date.now(), v: session.amount_total / 100, sub: !!session.subscription });
+    } catch (err) { console.error("analytics purchase:", err.message); }
+  }
 
   // Save what renewals need on the subscription (address, contact, products).
   if (session.subscription) {
@@ -309,6 +320,7 @@ exports.handler = async (event) => {
   }
 
   LIVE = !!stripeEvent.livemode;
+  webhookEvent = event;
   try { bakery.db(event); } catch { /* blobs connect for the bakery */ }
   try {
     switch (stripeEvent.type) {
