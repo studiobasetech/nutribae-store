@@ -226,7 +226,7 @@ exports.handler = async (event) => {
       // to emails get a reminder with a link back (stripe-webhook.js).
       expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
       consent_collection: { promotions: "auto" },
-      after_expiration: { recovery: { enabled: true, allow_promotion_codes: true } },
+      after_expiration: { recovery: { enabled: true, ...(discounts ? {} : { allow_promotion_codes: true }) } },
       ...(cookbook ? { custom_text: { submit: { message: "Your free Wellness Made Sweet cookbook (PDF + all recipes in the app) unlocks right after payment." } } } : {}),
       shipping_address_collection: { allowed_countries: SHIP_TO },
       ...(hasSubscription
@@ -265,6 +265,7 @@ exports.handler = async (event) => {
     return json(200, { url: session.url });
   } catch (err) {
     console.error("Stripe checkout error:", err.type, err.code, err.message); // never log keys
-    return json(502, { error: "Checkout is unavailable right now. Try again in a minute." });
+    // On your Mac (npm run dev) the reason is shown too, to make testing easier.
+    return json(502, { error: "Checkout is unavailable right now. Try again in a minute.", ...(process.env.NETLIFY_DEV === "true" ? { detail: err.message } : {}) });
   }
 };
