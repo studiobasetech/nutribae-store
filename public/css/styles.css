@@ -1477,3 +1477,25 @@ body.srch-open { overflow: hidden; }
   .shop-perks { font-size: 12px; }
 }
 .product-card__link { margin-top: auto; padding-top: 4px; }
+
+/* Bundles: a compact row above the products (swipe on phones) */
+.bundles { margin-top: 28px; padding-top: 0; }
+.bundles__head { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 14px; }
+.bundles__head p strong { color: #000; }
+.bundle-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); grid-template-columns: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+@media (min-width: 900px) { .bundle-grid { grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: 14px; overflow: visible; } }
+.bundle-card { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; }
+.bundle-card__price { margin-top: auto; }
+.bundle-card__media { padding: 10px 4px; }
+.bundle-card__media img { max-width: 90px; }
+.bundle-card__save { position: absolute; top: 18px; left: 18px; }
+.bundle-card__name { font-size: 18px; line-height: 22px; }
+.bundle-card__tag { font-size: 13px; line-height: 18px; }
+.bundle-card__items { display: none; }
+.bundle-card__price { font-size: 17px; }
+.bundle-card__price s { font-size: 14px; }
+.bundle-card .btn { align-self: stretch; text-align: center; padding: 10px 12px; font-size: 14px; }
+@media (max-width: 639px) { .bundle-grid { grid-auto-columns: 72%; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .bundles__head p { font-size: 13px; } }
+@media (min-width: 900px) { .bundles__head p { display: block; } }
+.bundles__swipe { display: none; } @media (max-width: 899px) { .bundles__swipe { display: inline; } }
+@media (min-width: 700px) { .shop-perks { gap: 8px 22px; font-size: 13px; } }
