@@ -42,7 +42,7 @@
   const vs = document.querySelector("[data-vs]");
   let current = null;
 
-  const TINTS = ["#FFD6E8", "#FFE3C4", "#CFEFFF", "#E3DCFF", "#FFF0C2", "#D8F5E3", "#F5D7C8", "#D9E4FF"];
+  const TINTS = ["#FFD6E8", "#FFE3C4", "#AEE6F7", "#E3DCFF", "#FFF0C2", "#D8F5E3", "#F5D7C8", "#AEE6F7"];
   list.innerHTML = CRAVINGS.map((c, i) =>
     `<li><button type="button" class="crave" data-crave="${c.id}" aria-pressed="false" style="--qc:${TINTS[i % TINTS.length]};--d:${i * 35}ms"><span class="crave__emoji" aria-hidden="true">${c.emoji}</span><span class="crave__label">${esc(c.label)}</span><span class="crave__go" aria-hidden="true">Swap it →</span></button></li>`).join("");
 

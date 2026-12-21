@@ -46,7 +46,7 @@
       },
     },
     {
-      id: "hydration", emoji: "💧", title: "Hydration habits check", desc: "How sippy are you? Get your water goal and a plan.", color: "#CFEFFF",
+      id: "hydration", emoji: "💧", title: "Hydration habits check", desc: "How sippy are you? Get your water goal and a plan.", color: "#AEE6F7",
       questions: [
         { q: "Glasses of water on a normal day?", opts: [["1–3", "🥛", { starter: 3 }], ["4–7", "🥤", { steady: 3 }], ["8 or more", "💦", { pro: 3 }]] },
         { q: "Plain water is…", opts: [["Boring, honestly", "😐", { starter: 2 }], ["Fine", "🙂", { steady: 1 }], ["My best friend", "😍", { pro: 1 }]] },
@@ -102,7 +102,7 @@
       },
     },
     {
-      id: "routine", emoji: "🌙", title: "Early bird or night owl?", desc: "Build a routine that fits your clock.", color: "#D9E4FF",
+      id: "routine", emoji: "🌙", title: "Early bird or night owl?", desc: "Build a routine that fits your clock.", color: "#AEE6F7",
       questions: [
         { q: "Without an alarm, you’d wake up…", opts: [["Before 7am", "🌅", { bird: 3 }], ["Around 8–9am", "☀️", { mid: 3 }], ["After 10am", "🌙", { owl: 3 }]] },
         { q: "Your most productive time", opts: [["Morning", "📈", { bird: 2 }], ["Afternoon", "🕑", { mid: 2 }], ["Night", "🌌", { owl: 2 }]] },

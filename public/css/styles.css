@@ -212,7 +212,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Plant based nutrition + video ---------- */
 .split { margin-top: 26px; }
-.split__video { position: relative; height: 473px; background: #B9D4DD; }
+.split__video { position: relative; height: 473px; background: var(--wheel-blue); }
 .split__video video { width: 100%; height: 100%; object-fit: cover; }
 .split__play {
   position: absolute; inset: 0; margin: auto; width: 88px; height: 88px;
@@ -328,9 +328,9 @@ button { font: inherit; cursor: pointer; }
 .spin-result strong { font-family: var(--font-head); font-size: 22px; display: block; margin-top: 6px; }
 .spin-modal__decline {
   margin-top: 34px; background: none; border: 0; padding: 8px;
-  color: #8ACDE4; font-size: 17px;
+  color: var(--wheel-blue); font-size: 17px;
 }
-.spin-modal__decline:hover { color: #5FB6D4; }
+.spin-modal__decline:hover { color: var(--wheel-blue); text-decoration: underline; }
 .spin-modal__legal { margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #333; max-width: 300px; }
 
 /* Desktop: panel slides in from the left, wheel half-hidden on its left edge */
@@ -826,8 +826,8 @@ button { font: inherit; cursor: pointer; }
 .spin-form input:focus { outline: none; border-color: #F19EC8; }
 .spin-form legend { color: #121212; }
 .spin-form .btn { background: #F19EC8; color: #fff; border-radius: 0; }
-.spin-modal__decline { color: #AEE6F7; background: none; border: 0; }
-.spin-modal__decline:hover { color: #8FD6EC; }
+.spin-modal__decline { color: var(--wheel-blue); background: none; border: 0; }
+.spin-modal__decline:hover { color: var(--wheel-blue); text-decoration: underline; }
 @media (min-width: 900px) {
   .spin-modal__title { font-size: 33px; line-height: 40px; }
   .spin-modal__sub { font-size: 18px; line-height: 27px; }

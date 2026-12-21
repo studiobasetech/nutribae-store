@@ -203,7 +203,7 @@
       g.fillStyle = "#C98A5A"; g.beginPath(); g.arc(cx, cy + 2, o.w / 2, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#FF8FB8"; g.beginPath(); g.arc(cx, cy, o.w / 2 - 3, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#FFF4FA"; g.beginPath(); g.arc(cx, cy, o.w / 6, 0, Math.PI * 2); g.fill();
-      ["#7FC8F0", "#FFD34D", "#fff", "#7FC8F0"].forEach((c, i) => { g.fillStyle = c; g.fillRect(cx - 12 + i * 7, cy - 12 + (i % 2) * 18, 4, 2); });
+      ["#AEE6F7", "#FFD34D", "#fff", "#AEE6F7"].forEach((c, i) => { g.fillStyle = c; g.fillRect(cx - 12 + i * 7, cy - 12 + (i % 2) * 18, 4, 2); });
     }
     function drawGirl() {
       if (!IMG.girl) return;
