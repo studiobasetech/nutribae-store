@@ -66,8 +66,15 @@ function shopifyAddress(name, addr, phone) {
   };
 }
 
+let LIVE = false; // set per webhook event: true only for real (live mode) payments
 async function createShopifyOrder({ tag, email, phone, name, address, lines, totalCents, guaranteeCents = 0, currency, note, cookbookUrl = null }) {
   if (!shopify.isConfigured()) return; // place it in Supliful by hand
+  // Stripe TEST payments never reach Shopify, so Supliful doesn't ship (or charge you for) test orders.
+  // To test the Shopify step on purpose, set SHOPIFY_TEST_ORDERS=1.
+  if (!LIVE && process.env.SHOPIFY_TEST_ORDERS !== "1") {
+    console.log("TEST ORDER (not sent to Shopify/Supliful):", tag, email, (lines || []).map((l) => `${l.q}× variant ${l.v}`).join(", "));
+    return null;
+  }
   const existing = await shopify.findOrderByTag(tag);
   if (existing) {
     console.log("Shopify order already exists:", existing.name);
@@ -301,6 +308,7 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: "Invalid signature." };
   }
 
+  LIVE = !!stripeEvent.livemode;
   try { bakery.db(event); } catch { /* blobs connect for the bakery */ }
   try {
     switch (stripeEvent.type) {
