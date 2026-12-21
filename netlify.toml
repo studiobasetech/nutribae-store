@@ -3,6 +3,11 @@
   publish = "public"
   functions = "netlify/functions"
 
+# These settings are not secret (store name, contact email, the public push key),
+# so Netlify's secret scan shouldn't stop the deploy because of them.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SHOPIFY_SHOP,VAPID_SUBJECT,VAPID_PUBLIC_KEY"
+
 # Local dev server (npm run dev)
 # Open http://localhost:8888. staticServerPort is an internal helper port;
 # it was moved off 3999 because something else on this Mac uses that port.

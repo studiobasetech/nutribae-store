@@ -5,7 +5,7 @@
    Customers never see Shopify.
 
    Needs these environment variables (in .env locally, in Netlify for live):
-     SHOPIFY_SHOP           store subdomain, e.g. xve3b8-xs
+     SHOPIFY_SHOP           store subdomain, e.g. your-store (the part before .myshopify.com)
      SHOPIFY_CLIENT_ID      from Dev Dashboard → NutriBae Website → Settings
      SHOPIFY_CLIENT_SECRET  same page (keep it secret, never in code)
    ========================================================================== */
