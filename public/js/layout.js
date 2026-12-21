@@ -176,6 +176,7 @@
         <div class="cart-subtotal"><span>Subtotal</span><span data-cart-subtotal>$0.00</span></div>
         <p class="cart-note">Free shipping in the USA. Taxes calculated at checkout.</p>
         <button class="btn btn--block" type="button" data-checkout>Check out</button>
+        <p class="cart-pay" aria-label="Payment options">Pay with card, <span class="cart-pay__chip">Apple Pay</span> or <span class="cart-pay__chip">Google Pay</span></p>
         <p class="form-msg" role="alert" data-checkout-msg></p>
       </div>
     </aside>

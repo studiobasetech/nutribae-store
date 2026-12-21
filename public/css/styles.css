@@ -1412,3 +1412,8 @@ body.srch-open { overflow: hidden; }
   .pdp-sticky__btn { flex: none; min-height: 44px; padding: 0 18px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pdp-sticky { transition: none; } }
+
+/* Wallet note under the cart's Check out button */
+.cart-pay { margin: 8px 0 0; text-align: center; font-size: 13px; color: #000; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; }
+.cart-pay__chip { display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; font-weight: 600; font-size: 12px; background: #fff; line-height: 1.4; }
+
