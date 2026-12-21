@@ -74,10 +74,10 @@
   const showTabs = document.body.hasAttribute("data-app") || standalone;
 
   const SOCIAL = {
-    facebook: "#",  // TODO: your Facebook URL
-    instagram: "#", // TODO
-    youtube: "#",   // TODO
-    tiktok: "#",    // TODO
+    facebook: "#",  // add your Facebook URL here when you have one
+    instagram: "https://www.instagram.com/nutribae.shop/",
+    youtube: "#",   // add your YouTube URL here when you have one
+    tiktok: "https://www.tiktok.com/@nutribae.shop",
   };
 
   // Stripe customer portal login link, so subscribers can skip, change or
@@ -175,10 +175,10 @@
       <p class="footer-fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <div>© ${new Date().getFullYear()} NutriBae</div>
       <div class="socials">
-        ${SOCIAL.facebook && SOCIAL.facebook !== "#" ? `<a href="${SOCIAL.facebook}" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.3 23v-8.2h2.6l.4-3h-3V9.9c0-.9.3-1.5 1.5-1.5h1.6V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.6v3h2.6V23z" fill="#fff"/></svg></a>` : ""}
-        ${SOCIAL.instagram && SOCIAL.instagram !== "#" ? `<a href="${SOCIAL.instagram}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>` : ""}
-        ${SOCIAL.youtube && SOCIAL.youtube !== "#" ? `<a href="${SOCIAL.youtube}" aria-label="YouTube"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x=".5" y="1" width="23" height="16" rx="4.5" fill="currentColor"/><path d="M9.5 5.2v7.6L16 9z" fill="#fff"/></svg></a>` : ""}
-        ${SOCIAL.tiktok && SOCIAL.tiktok !== "#" ? `<a href="${SOCIAL.tiktok}" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2c.3 2.6 1.9 4.3 4.5 4.5v3.2c-1.6.1-3-.4-4.5-1.3v6.4c0 4.1-3.4 6.7-7 6.1-3.3-.5-5.4-3.8-4.6-7 .7-2.8 3.4-4.6 6.3-4.2v3.4c-1.5-.4-3 .5-3.2 2-.2 1.4.8 2.6 2.2 2.7 1.4.1 2.6-.9 2.6-2.4V2z" fill="currentColor"/></svg></a>` : ""}
+        ${SOCIAL.facebook && SOCIAL.facebook !== "#" ? `<a href="${SOCIAL.facebook}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.3 23v-8.2h2.6l.4-3h-3V9.9c0-.9.3-1.5 1.5-1.5h1.6V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.6v3h2.6V23z" fill="#fff"/></svg></a>` : ""}
+        ${SOCIAL.instagram && SOCIAL.instagram !== "#" ? `<a href="${SOCIAL.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>` : ""}
+        ${SOCIAL.youtube && SOCIAL.youtube !== "#" ? `<a href="${SOCIAL.youtube}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 18" aria-hidden="true"><rect x=".5" y="1" width="23" height="16" rx="4.5" fill="currentColor"/><path d="M9.5 5.2v7.6L16 9z" fill="#fff"/></svg></a>` : ""}
+        ${SOCIAL.tiktok && SOCIAL.tiktok !== "#" ? `<a href="${SOCIAL.tiktok}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2c.3 2.6 1.9 4.3 4.5 4.5v3.2c-1.6.1-3-.4-4.5-1.3v6.4c0 4.1-3.4 6.7-7 6.1-3.3-.5-5.4-3.8-4.6-7 .7-2.8 3.4-4.6 6.3-4.2v3.4c-1.5-.4-3 .5-3.2 2-.2 1.4.8 2.6 2.2 2.7 1.4.1 2.6-.9 2.6-2.4V2z" fill="currentColor"/></svg></a>` : ""}
       </div>
     </footer>
     ${showTabs ? `<nav class="tabbar" aria-label="App">
