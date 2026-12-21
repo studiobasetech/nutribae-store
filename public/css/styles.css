@@ -1417,3 +1417,9 @@ body.srch-open { overflow: hidden; }
 .cart-pay { margin: 8px 0 0; text-align: center; font-size: 13px; color: #000; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; }
 .cart-pay__chip { display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; font-weight: 600; font-size: 12px; background: #fff; line-height: 1.4; }
 
+
+/* Free shipping banner in the cart */
+.cart-ship { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 24px 4px; padding: 12px 14px; border-radius: 16px; background: #F19EC8; color: #000; font-size: 14px; text-align: center; }
+.cart-ship[hidden] { display: none; }
+.cart-ship strong { font-weight: 700; }
+.cart-ship__icon { font-size: 18px; line-height: 1; }

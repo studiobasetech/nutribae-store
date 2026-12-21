@@ -116,22 +116,11 @@
     const box = document.querySelector("[data-cart-lines]");
     if (!box) return;
 
-    // "Spend more, save more" progress bar
+    // Free shipping banner at the top of the cart
     let bar = document.querySelector("[data-cart-deal]");
-    if (!bar) { bar = document.createElement("div"); bar.className = "cart-deal"; bar.setAttribute("data-cart-deal", ""); box.parentNode.insertBefore(bar, box); }
-    const tiers = window.NB_CART_TIERS || [];
-    if (!lines.length || !pc || pc.missing || !tiers.length) bar.hidden = true;
-    else {
-      bar.hidden = false;
-      const top = tiers[tiers.length - 1].min;
-      const pct = Math.min(100, Math.round((pc.base / top) * 100));
-      const msgTxt = pc.next
-        ? (pc.tier && pc.saved ? `🎉 <strong>${Math.round(pc.tier.off * 100)}% off</strong> unlocked (−${window.NB_formatPrice(pc.saved)}). ` : "") + `Add <strong>${window.NB_formatPrice(pc.toNext)}</strong> more for <strong>${Math.round(pc.next.off * 100)}% off</strong> 🎁`
-        : `🎉 You unlocked <strong>${Math.round(pc.tier.off * 100)}% off</strong>${pc.saved ? `, saving ${window.NB_formatPrice(pc.saved)}` : ""}!`;
-      bar.innerHTML = `<p class="cart-deal__msg">${msgTxt}</p>
-        <div class="cart-deal__track"><span style="width:${pct}%"></span>${tiers.map((t) => `<i style="left:${Math.round((t.min / top) * 100)}%" class="${pc.base >= t.min ? "is-on" : ""}"><b>${Math.round(t.off * 100)}%</b></i>`).join("")}</div>
-        ${pc.tier && !pc.eligible ? `<p class="cart-deal__note">Applies to single products bought one time.</p>` : ""}`;
-    }
+    if (!bar) { bar = document.createElement("div"); bar.className = "cart-ship"; bar.setAttribute("data-cart-deal", ""); box.parentNode.insertBefore(bar, box); }
+    bar.hidden = !lines.length;
+    bar.innerHTML = `<span class="cart-ship__icon" aria-hidden="true">🚚</span><span><strong>Free shipping</strong> on all USA orders</span>`;
 
     if (!lines.length) {
       box.innerHTML = `<p class="cart-empty">Your stash is looking a little empty, bae.</p>
