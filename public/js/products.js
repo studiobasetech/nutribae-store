@@ -138,6 +138,18 @@
     disclaimer:
       "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
   },
+  {
+    id: "probiotic-20-billion",
+    name: "Probiotic 20 Billion",
+    shortName: "Probiotic 20 Billion",
+    category: "Gut health",
+    price: 19.95, // fallback only; the live price comes from Shopify
+    size: "30 capsules",
+    image: "https://cdn.shopify.com/s/files/1/0934/0384/0847/files/1794937332852-generated-label-image-0.jpg?v=1794937767",
+    description: "A blend of 13 probiotic strains, including L. acidophilus, L. rhamnosus and B. lactis, in a vegetable capsule. One capsule a day; each bottle is a one-month supply.*",
+    disclaimer:
+      "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+  },
 ];
 
   /* ---------- Subscribe & Save + Bundles (shared by site and checkout) ---------- */
@@ -199,18 +211,6 @@
       ],
       discount: 0.15,
     },
-  {
-    id: "probiotic-20-billion",
-    name: "Probiotic 20 Billion",
-    shortName: "Probiotic 20 Billion",
-    category: "Gut health",
-    price: 19.95, // fallback only; the live price comes from Shopify
-    size: "30 capsules",
-    image: "https://cdn.shopify.com/s/files/1/0934/0384/0847/files/1794937332852-generated-label-image-0.jpg?v=1794937767",
-    description: "A blend of 13 probiotic strains, including L. acidophilus, L. rhamnosus and B. lactis, in a vegetable capsule. One capsule a day; each bottle is a one-month supply.*",
-    disclaimer:
-      "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
-  },
   ];
 
   // Spend more, save more: a % off single products bought one time (bundles
