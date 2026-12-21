@@ -1476,3 +1476,4 @@ body.srch-open { overflow: hidden; }
   .product-card .tag { font-size: 11px; }
   .shop-perks { font-size: 12px; }
 }
+.product-card__link { margin-top: auto; padding-top: 4px; }
