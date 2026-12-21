@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;700&family=Press+Start+2P&display=swap">
+  <link rel="preload" href="assets/images/hero-left-poster.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/videos/hero-left.mp4" as="video" type="video/mp4" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="home">
@@ -270,7 +272,7 @@
     <!-- Plant based nutrition + video (side by side on desktop, stacked on phones) -->
     <section class="split">
       <div class="split__video">
-        <video src="assets/videos/nutribae.mp4" poster="assets/images/video-poster.jpg" autoplay muted playsinline loop preload="metadata" aria-label="Frosting pouring onto a NutriBae protein powder tub" data-split-video></video>
+        <video src="assets/videos/nutribae.mp4" poster="assets/images/video-poster.jpg" muted playsinline loop preload="none" data-lazy-video aria-label="Frosting pouring onto a NutriBae protein powder tub" data-split-video></video>
       </div>
       <div class="band" aria-label="Plant based nutrition">
         <span class="band__line">PLANT</span>
@@ -331,7 +333,7 @@
         </div>
         <div class="appdl__phone" aria-hidden="true">
           <div class="appdl__screen">
-            <video src="assets/videos/app-promo.mp4" poster="assets/images/app-promo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="NutriBae app promo: shop, play to win, recipes, quizzes and spin to win" data-app-promo></video>
+            <video src="assets/videos/app-promo.mp4" poster="assets/images/app-promo-poster.jpg" muted loop playsinline preload="none" data-lazy-video aria-label="NutriBae app promo: shop, play to win, recipes, quizzes and spin to win" data-app-promo></video>
           </div>
         </div>
       </div>

@@ -30,9 +30,16 @@ if (heroVideo) {
 }
 
 // "Plant based nutrition" video: plays on its own on a loop (still for reduced motion).
-const loopVideo = document.querySelector("[data-split-video]");
-if (loopVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { loopVideo.removeAttribute("autoplay"); loopVideo.pause(); }
-else if (loopVideo) { loopVideo.muted = true; const go = () => loopVideo.play().catch(() => {}); loopVideo.readyState > 1 ? go() : loopVideo.addEventListener("loadeddata", go, { once: true }); go(); }
+// Videos further down the page ("Plant based nutrition", app promo) only load and
+// play when you scroll near them, so the hero video at the top starts right away.
+(function () {
+  const vids = document.querySelectorAll("[data-lazy-video]");
+  if (!vids.length) return;
+  const start = (v) => { v.muted = true; if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); };
+  if (!("IntersectionObserver" in window)) { vids.forEach(start); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) start(en.target); else en.target.pause(); }), { rootMargin: "300px 0px" });
+  vids.forEach((v) => io.observe(v));
+})();
 const splitVideo = document.querySelector("[data-split-video]");
 const splitPlay = document.querySelector("[data-split-play]");
 if (splitVideo && splitPlay) {
@@ -232,7 +239,5 @@ if (promo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "
 (function () {
   const v = document.querySelector("[data-app-promo]");
   if (!v) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); return; }
-  v.muted = true;
-  v.play().catch(() => {});
+  v.muted = true; // played by the lazy video loader above when it scrolls into view
 })();
