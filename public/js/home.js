@@ -24,7 +24,7 @@ if (heroVideo) {
   play();
   // Still paused after a moment (autoplay blocked)? Show the photo, never the play button.
   setTimeout(() => { if (heroVideo.paused) showStill(); }, 1200);
-  const kick = () => { if (heroVideo.paused) { heroVideo.style.display = ""; play(); } };
+  const kick = () => { if (heroVideo.paused) play(); };
   ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => window.addEventListener(ev, kick, { once: true, passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
 }
