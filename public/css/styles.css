@@ -1356,3 +1356,5 @@ body.srch-open { overflow: hidden; }
 .spin-tab { width: 32px; }
 .spin-tab__open { background: #F19EC8; color: var(--wheel-blue); font-family: "Fredoka", var(--font-head); font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: .5px; padding: 0; text-shadow: 1px 1px 0 rgba(0,0,0,.18); }
 .spin-tab__close { left: 20px; }
+/* "Spin to win" title in the wheel pop-up: wheel blue */
+.spin-modal:not(.is-result):not(.is-birthday):not(.is-rewards):not(.is-bonus) #spin-title { font-family: "Pacifico", cursive; font-weight: 400; font-size: clamp(28px, 6vw, 36px); line-height: 1.3; letter-spacing: 0; color: var(--wheel-blue); text-shadow: 0 1px 0 rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.08); }
