@@ -1,14 +1,30 @@
 // (The email sign-up moved to the Spin to Win wheel; this section is now "Get the app".)
 // Hero video: stay still for visitors who prefer reduced motion.
-// Hero video: always plays on its own, muted, on a loop (no play button).
-// If the phone blocks autoplay (e.g. iPhone Low Power Mode), it starts on the first tap or scroll.
+// Hero video: always plays on its own, muted, on a loop — never shows a play button.
+// If the phone won't autoplay (iPhone Low Power Mode, data saver…), the still photo
+// shows in its place instead, and the video takes over as soon as it can play
+// (first tap or scroll).
 const heroVideo = document.querySelector("[data-hero-video]");
 if (heroVideo) {
   heroVideo.muted = true; heroVideo.defaultMuted = true; heroVideo.loop = true; heroVideo.playsInline = true; heroVideo.controls = false;
-  const play = () => heroVideo.play().catch(() => {});
-  heroVideo.readyState > 1 ? play() : heroVideo.addEventListener("loadeddata", play, { once: true });
+  heroVideo.setAttribute("muted", ""); heroVideo.setAttribute("playsinline", "");
+  let still = null;
+  const showStill = () => {
+    if (still) return;
+    still = document.createElement("img");
+    still.className = "hero__half hero__still";
+    still.src = heroVideo.getAttribute("poster");
+    still.alt = "";
+    heroVideo.before(still);
+    heroVideo.style.display = "none";
+  };
+  const showVideo = () => { if (still) { still.remove(); still = null; } heroVideo.style.display = ""; };
+  const play = () => heroVideo.play().then(showVideo).catch(showStill);
+  heroVideo.addEventListener("playing", showVideo);
   play();
-  const kick = () => { if (heroVideo.paused) play(); };
+  // Still paused after a moment (autoplay blocked)? Show the photo, never the play button.
+  setTimeout(() => { if (heroVideo.paused) showStill(); }, 1200);
+  const kick = () => { if (heroVideo.paused) { heroVideo.style.display = ""; play(); } };
   ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => window.addEventListener(ev, kick, { once: true, passive: true }));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
 }
