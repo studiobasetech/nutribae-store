@@ -1366,3 +1366,14 @@ body.srch-open { overflow: hidden; }
 .announcement:hover .announcement__track { animation-play-state: paused; }
 @keyframes announce-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .announcement__track { animation: none; } }
+/* Phones & small tablets: keep the spin tab low on the left so it never covers titles or prices */
+@media (max-width: 1023px) {
+  .spin-tab { top: auto; bottom: calc(110px + env(safe-area-inset-bottom)); transform: none; }
+  body.has-tabbar .spin-tab { bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
+
+/* Never show the browser's play button on the background videos (iPhone shows one when autoplay is blocked) */
+.hero__media video::-webkit-media-controls,
+.hero__media video::-webkit-media-controls-start-playback-button,
+.hero__media video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
+.hero__media video { pointer-events: none; }

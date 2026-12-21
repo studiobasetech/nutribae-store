@@ -1,9 +1,16 @@
 // (The email sign-up moved to the Spin to Win wheel; this section is now "Get the app".)
 // Hero video: stay still for visitors who prefer reduced motion.
+// Hero video: always plays on its own, muted, on a loop (no play button).
+// If the phone blocks autoplay (e.g. iPhone Low Power Mode), it starts on the first tap or scroll.
 const heroVideo = document.querySelector("[data-hero-video]");
-if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  heroVideo.removeAttribute("autoplay");
-  heroVideo.pause();
+if (heroVideo) {
+  heroVideo.muted = true; heroVideo.defaultMuted = true; heroVideo.loop = true; heroVideo.playsInline = true; heroVideo.controls = false;
+  const play = () => heroVideo.play().catch(() => {});
+  heroVideo.readyState > 1 ? play() : heroVideo.addEventListener("loadeddata", play, { once: true });
+  play();
+  const kick = () => { if (heroVideo.paused) play(); };
+  ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) => window.addEventListener(ev, kick, { once: true, passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
 }
 
 // "Plant based nutrition" video: plays on its own on a loop (still for reduced motion).

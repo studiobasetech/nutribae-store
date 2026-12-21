@@ -64,3 +64,7 @@
   .day--tech .dash { grid-template-columns: 1fr; grid-template-areas: "head" "body" "stats"; }
 }
 .day--tech .rd-actions .btn { flex: 0 0 auto; min-width: 140px; }
+
+.dash__eyebrow { flex-wrap: wrap; row-gap: 2px; }
+.dash__date { white-space: nowrap; }
+@media (max-width: 480px) { .dash__sep { display: none; } .dash__date { flex-basis: 100%; padding-left: 16px; } }
