@@ -34,10 +34,20 @@
         <div class="shop-hero__text">
           <h1 class="shop-hero__title">Wellness just got sweeter</h1>
           <p class="shop-hero__sub">Dessert-inspired, plant-based nutrition. Get the Wellness Made Sweet cookbook free with any purchase.</p>
+          <div class="shop-hero__ctas">
+            <a class="btn shop-hero__cta" href="#products">Shop now</a>
+            <a class="shop-hero__cta2" href="plan.html?quiz=flavor">Find my flavor →</a>
+          </div>
           <p class="rating-badge" data-overall-rating hidden></p>
         </div>
       </div>
     </header>
+    <ul class="shop-perks" aria-label="Why shop NutriBae">
+      <li><span aria-hidden="true">🚚</span><b>Free shipping</b> on all USA orders</li>
+      <li><span aria-hidden="true">📖</span><b>Free cookbook</b> with any order</li>
+      <li><span aria-hidden="true">🌱</span><b>Plant-based</b> &amp; sugar-free picks</li>
+      <li><span aria-hidden="true">🔁</span><b>Subscribe &amp; save 15%</b></li>
+    </ul>
 
     <div class="container">
       <section class="sf" aria-label="Filter products" data-shop-filters>
@@ -61,6 +71,11 @@
         <div class="sf__panel" id="sf-panel" data-sf-panel hidden></div>
         <div class="sf__active" data-sf-active></div>
       </section>
+      <ul class="product-grid" id="products" data-product-grid></ul>
+      <div class="sf__empty" data-sf-empty hidden>
+        <p>No products match these filters.</p>
+        <button class="btn" type="button" data-sf-clear>Clear filters</button>
+      </div>
       <section class="bundles" id="bundles" aria-labelledby="bundles-title" data-bundles hidden>
         <div class="bundles__head">
           <h2 class="h-section" id="bundles-title">Better together, bae</h2>
@@ -68,11 +83,6 @@
         </div>
         <ul class="bundle-grid" data-bundle-grid></ul>
       </section>
-      <ul class="product-grid" data-product-grid></ul>
-      <div class="sf__empty" data-sf-empty hidden>
-        <p>No products match these filters.</p>
-        <button class="btn" type="button" data-sf-clear>Clear filters</button>
-      </div>
     </div>
   </main>
 

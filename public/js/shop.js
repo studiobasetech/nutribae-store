@@ -210,8 +210,7 @@ grid.innerHTML = list.map((p) => `
     <span class="tag">${CATS.find((c) => c.id === facet(p).cat)?.label || p.category}</span>
     <h2 class="product-card__name"><a href="product.html?handle=${encodeURIComponent(p.id)}">${p.name}</a></h2>
     <a class="card-rating" href="product.html?handle=${encodeURIComponent(p.id)}#reviews" data-rating-for="${p.id}" hidden></a>
-    ${p.size ? `<p class="product-card__meta">${p.size}</p>` : ""}
-    <p class="product-card__meta">${shortText(p.description)}</p>
+    ${cardFacts(p)}
     <a class="product-card__link" href="product.html?handle=${encodeURIComponent(p.id)}">View details &amp; reviews</a>
     <p class="product-card__price">${window.NB_formatPrice(p.price)}</p>
     ${p.price != null ? `<p class="product-card__sub">or <strong>${window.NB_formatPrice(window.NB_linePrice(p, "sub"))}</strong>/mo with Subscribe &amp; save 15%</p>` : ""}
@@ -219,6 +218,14 @@ grid.innerHTML = list.map((p) => `
       ? `<button class="btn" type="button" disabled>Sold out</button>`
       : `<button class="btn" type="button" data-add-to-cart="${p.id}">Add to cart</button>`}
   </li>`).join("");
+}
+
+// Flavor + 3 quick facts instead of a cut-off paragraph (facts come from FACETS).
+function cardFacts(p) {
+  const f = facet(p) || {};
+  const chips = (f.features || []).map((id) => FEATURES.find((x) => x.id === id)?.label).filter(Boolean).slice(0, 3);
+  return `${f.flavor || p.size ? `<p class="product-card__flavor">${[f.flavor, p.size].filter(Boolean).join(" · ")}</p>` : ""}
+    ${chips.length ? `<ul class="product-card__chips">${chips.map((c) => `<li>${c}</li>`).join("")}</ul>` : `<p class="product-card__meta">${shortText(p.description)}</p>`}`;
 }
 
 // Keep the card short; the full text sits under "Full description".
