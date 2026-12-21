@@ -1423,3 +1423,16 @@ body.srch-open { overflow: hidden; }
 .cart-ship[hidden] { display: none; }
 .cart-ship strong { font-weight: 700; }
 .cart-ship__icon { font-size: 18px; line-height: 1; }
+
+/* Fun sprinkle background for the cart's free shipping banner */
+.cart-ship {
+  position: relative; overflow: hidden;
+  background-color: #F19EC8;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22124%22%20height%3D%2260%22%3E%3Crect%20x%3D%225%22%20y%3D%2210.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%20transform%3D%22rotate%28-15%2010%2012%29%22/%3E%3Crect%20x%3D%2229%22%20y%3D%2238.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23AEE6F7%22%20transform%3D%22rotate%28-35%2034%2040%29%22/%3E%3Crect%20x%3D%2253%22%20y%3D%228.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23FFF27A%22%20transform%3D%22rotate%2820%2058%2010%29%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2230.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23B9F3C9%22%20transform%3D%22rotate%2870%2082%2032%29%22/%3E%3Crect%20x%3D%22101%22%20y%3D%2212.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%20transform%3D%22rotate%28-60%20106%2014%29%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2248.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23C9B8FF%22%20transform%3D%22rotate%28-60%2020%2050%29%22/%3E%3Crect%20x%3D%2265%22%20y%3D%2250.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%20transform%3D%22rotate%2840%2070%2052%29%22/%3E%3Crect%20x%3D%2291%22%20y%3D%2246.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23AEE6F7%22%20transform%3D%22rotate%28-60%2096%2048%29%22/%3E%3Crect%20x%3D%2241%22%20y%3D%2222.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23FFF27A%22%20transform%3D%22rotate%28-15%2046%2024%29%22/%3E%3Crect%20x%3D%22113%22%20y%3D%2238.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23B9F3C9%22%20transform%3D%22rotate%2840%20118%2040%29%22/%3E%3Crect%20x%3D%22-1%22%20y%3D%2232.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23ffffff%22%20transform%3D%22rotate%28-60%204%2034%29%22/%3E%3Crect%20x%3D%2257%22%20y%3D%2228.4%22%20width%3D%2210%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23C9B8FF%22%20transform%3D%22rotate%2840%2062%2030%29%22/%3E%3C/svg%3E");
+  background-size: 124px 60px;
+  animation: cartSprinkles 14s linear infinite;
+}
+.cart-ship > span:last-child { background: #fff; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.cart-ship__icon { background: #fff; border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+@keyframes cartSprinkles { to { background-position: 124px 0; } }
+@media (prefers-reduced-motion: reduce) { .cart-ship { animation: none; } }
