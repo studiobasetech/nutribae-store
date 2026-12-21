@@ -41,7 +41,11 @@ async function getToken() {
     // Shopify's own explanation (never contains the secret), to make setup problems clear in the logs.
     let why = "";
     try { why = (await res.text()).replace(/\s+/g, " ").slice(0, 200); } catch { /* ignore */ }
-    throw new Error(`Shopify token request failed (${res.status}) ${why}`.trim());
+    const m = why.match(/Oauth error ([a-z_]+)/i);
+    // Safe fingerprint (no secret): helps compare with the values in .env.
+    const id = env("SHOPIFY_CLIENT_ID"), sec = env("SHOPIFY_CLIENT_SECRET");
+    const fp = `shop=${shopHost()} id=${id.slice(0, 4)}…${id.slice(-4)} (${id.length} chars) secret=${sec.length} chars`;
+    throw new Error(`Shopify token request failed (${res.status}) ${m ? m[1] : why.slice(0, 80)} [${fp}]`);
   }
   const data = await res.json();
   cachedToken = {
