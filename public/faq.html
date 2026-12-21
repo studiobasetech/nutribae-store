@@ -22,12 +22,22 @@
   <main>
     <header class="page-head">
       <h1>FAQ</h1>
-      <p>Quick answers about our products, shipping and orders.</p>
+      <p>Quick answers about our products, shipping, orders, rewards and your account.</p>
     </header>
 
     <div class="container">
       <div class="faq">
-        <h2>Products</h2>
+        <div class="faq-tools">
+          <label class="faq-search"><span class="sr-only">Search the FAQ</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" placeholder="Search questions" data-faq-search autocomplete="off">
+          </label>
+          <nav class="faq-chips" aria-label="FAQ topics">
+            <a href="#products">Products</a><a href="#how-to">How to use</a><a href="#shipping">Shipping</a><a href="#orders">Orders &amp; returns</a><a href="#rewards">Savings &amp; rewards</a><a href="#subscriptions">Subscribe &amp; save</a><a href="#account">Account</a><a href="#app">The app</a>
+          </nav>
+          <p class="faq-none" data-faq-none hidden>No questions match that. Try another word, or email us below.</p>
+        </div>
+        <h2 id="products">Products</h2>
         <details>
           <summary>What is NutriBae protein made from?</summary>
           <p>A plant-based blend of fava bean protein isolate and YESTEIN™ fermented nutritional yeast protein, with MCT oil powder, apple pectin and stevia. It’s free from dairy, soy and gluten, gives you a complete amino acid profile, and is made in the USA.</p>
@@ -61,7 +71,7 @@
           <p>Our products are made for adults. If you’re pregnant or nursing, under 18, taking medication or have a medical condition, check with your doctor before using any supplement.</p>
         </details>
 
-        <h2>How to use it</h2>
+        <h2 id="how-to">How to use it</h2>
         <details>
           <summary>How do I make a protein shake?</summary>
           <p>Mix two scoops with 6–8 oz of water, plant milk or your favorite drink. Shake or blend until smooth. For ideas beyond shakes, try the recipes in Wellness Made Sweet, our cookbook that’s free with any purchase.</p>
@@ -79,7 +89,7 @@
           <p>Somewhere cool and dry, with the lid closed tightly. Powders are sold by weight, not volume, so some settling in the jar is normal. Don’t use a product if its safety seal is broken or missing.</p>
         </details>
 
-        <h2>Shipping</h2>
+        <h2 id="shipping">Shipping</h2>
         <details>
           <summary>Do you offer free shipping?</summary>
           <p>Yes, shipping is free on every order within the USA.</p>
@@ -97,7 +107,7 @@
           <p>Right now we ship within the USA only.</p>
         </details>
 
-        <h2>Orders &amp; returns</h2>
+        <h2 id="orders">Orders &amp; returns</h2>
         <details>
           <summary>Can I change my address or cancel my order?</summary>
           <p>Yes, if you’re quick. Email us within 2 hours of placing your order. After that it’s already with our packing team and can’t be changed or canceled.</p>
@@ -108,7 +118,15 @@
         </details>
         <details>
           <summary>My package never arrived.</summary>
-          <p>Email us your order number and we’ll look into it. If tracking says “delivered” but you can’t find it, check with neighbors and your local post office first, because packages the carrier marks as delivered are handled by the carrier.</p>
+          <p>Email us your order number and we’ll look into it. If tracking says “delivered” but you can’t find it, check with neighbors and your local post office first, because packages the carrier marks as delivered are handled by the carrier. If you added the Shipping Guarantee, we’ll refund it.</p>
+        </details>
+        <details>
+          <summary>How do I track my order?</summary>
+          <p>Open your profile (the icon at the top right) and go to <a href="profile.html#orders">My orders</a>. You’ll see where your order is, from placed to delivered, and a <strong>Track package</strong> button as soon as it ships. We also email you the tracking link.</p>
+        </details>
+        <details>
+          <summary>What is the Shipping Guarantee?</summary>
+          <p>An optional add-on you can tick in your cart before checkout. For a small fee (3% of your order, at least $1.95), we refund your order if your package is lost or damaged on its way to you.</p>
         </details>
         <details>
           <summary>Can I return a product I’ve opened or changed my mind about?</summary>
@@ -142,7 +160,77 @@
         </details>
         <details>
           <summary>Can I cancel or change my subscription?</summary>
-          <p>Yes, anytime, with no commitments. Open <a href="/api/portal">Manage my subscription</a> and log in with the email you used to order to skip, update your card or cancel. You can also email us and we’ll do it for you.</p>
+          <p>Yes, anytime, with no commitments. Open <a href="/api/portal">Manage my subscription</a> (also in My profile → Subscription) and log in with the email you used to order to skip a month, update your card or cancel. You can also email us and we’ll do it for you.</p>
+        </details>
+
+        <h2 id="rewards">Savings &amp; rewards</h2>
+        <details>
+          <summary>Do you have bundle deals?</summary>
+          <p>Yes. Our <a href="shop.html#bundles">bundles</a> are 15% off compared to buying the same products one by one.</p>
+        </details>
+        <details>
+          <summary>What are cart deals?</summary>
+          <p>Single products get <strong>10% off</strong> when your cart reaches $75 and <strong>15% off</strong> at $110. Your cart shows how close you are. Bundles and Subscribe &amp; Save items already have their own 15% off, so cart deals apply to single, one-time products.</p>
+        </details>
+        <details>
+          <summary>Can I use a discount code with other deals?</summary>
+          <p>Yes. You can add one code per order on top of bundle, cart and Subscribe &amp; Save savings. Some codes have a minimum order, which is shown with the code.</p>
+        </details>
+        <details>
+          <summary>How does Spin to Win work?</summary>
+          <p>Tap the <strong>Spin to win</strong> tab on the side of the screen, enter your name and email, and spin once for a chance to win a discount. Codes you win are one-time use and valid for 30 days. You get more spins after every order (that spin always wins a code for your next order), on your birthday (every slice wins), and once a week in the app with notifications on.</p>
+        </details>
+        <details>
+          <summary>Where do I find my discount codes?</summary>
+          <p>In your profile under <a href="profile.html#coupons">Coupons</a>, or in <strong>My rewards</strong> on the side tab. A code you win on the wheel is added to your cart automatically.</p>
+        </details>
+        <details>
+          <summary>How does Play To Win work?</summary>
+          <p>It’s free to play, no purchase needed. In <a href="bakery.html">Play To Win</a>, pick the free product you want and share your invite link. Each product shows how many friends need to join and how many first orders it needs, and you have 7 days to get there. Free products ship free within the USA. You also earn stars by playing the game, checking in daily and writing reviews, and you can trade stars for coupons. Full rules are on the Play To Win page.</p>
+        </details>
+        <details>
+          <summary>What do my friends get when I invite them?</summary>
+          <p>15% off their first NutriBae order when they use your invite link.</p>
+        </details>
+        <details>
+          <summary>Do I earn anything for writing a review?</summary>
+          <p>Yes. If you bought the product, you can review it on its product page and earn Play To Win stars: 20 for a review, or 50 with a photo, once per product, whatever your rating.</p>
+        </details>
+
+        <h2 id="account">Your account</h2>
+        <details>
+          <summary>Do I need an account to order?</summary>
+          <p>No, you can check out without one. A free account keeps your orders, coupons, favorites, addresses, rewards and My Sweet Day progress safe and the same on all your devices.</p>
+        </details>
+        <details>
+          <summary>How do I create an account?</summary>
+          <p>Tap the profile icon at the top right, then <strong>Create account</strong>. Add your first name, birthday, email and a password. Your birthday unlocks a bonus spin every year.</p>
+        </details>
+        <details>
+          <summary>I forgot my password. What do I do?</summary>
+          <p>On the <a href="login.html">sign-in page</a>, tap <strong>Forgot password?</strong> and enter your email. We’ll send you a 6-digit code to set a new password.</p>
+        </details>
+        <details>
+          <summary>What’s in My profile?</summary>
+          <p>Your orders and tracking, coupons, favorite products and recipes, saved addresses, Play To Win progress, subscription, cookbook, My Sweet Day and your settings.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>Go to My profile → Settings → <strong>Delete my account</strong>. Orders you already placed are not affected.</p>
+        </details>
+
+        <h2 id="app">The NutriBae app</h2>
+        <details>
+          <summary>Is there a NutriBae app?</summary>
+          <p>Yes. On iPhone, open our site in Safari, tap the Share button and choose <strong>Add to Home Screen</strong>. On Android, tap <strong>Install</strong> when your browser offers it. NutriBae then opens like any other app.</p>
+        </details>
+        <details>
+          <summary>What can I do in the app?</summary>
+          <p>Shop, plus free extras: <a href="my-day.html">My Sweet Day</a> to track your water, NutriBae and movement and earn Bae Points, the 25 recipes from Wellness Made Sweet, quizzes in Quiz Lab, Sweet Swap for your cravings, and Play To Win.</p>
+        </details>
+        <details>
+          <summary>How do I turn on notifications?</summary>
+          <p>Go to My profile → Settings → <strong>Notifications</strong> and tap Turn on. You’ll get gentle reminders and your weekly free spin.</p>
         </details>
 
         <div class="cta-strip">
@@ -162,5 +250,6 @@
   <script src="js/layout.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/spin.js"></script>
+  <script src="js/faq.js"></script>
 </body>
 </html>

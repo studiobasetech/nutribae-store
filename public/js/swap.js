@@ -34,7 +34,7 @@
 
   const TINTS = ["#FFD6E8", "#FFE3C4", "#CFEFFF", "#E3DCFF", "#FFF0C2", "#D8F5E3", "#F5D7C8", "#D9E4FF"];
   list.innerHTML = CRAVINGS.map((c, i) =>
-    `<li><button type="button" class="crave" data-crave="${c.id}" aria-pressed="false" style="--qc:${TINTS[i % TINTS.length]}"><span class="crave__emoji" aria-hidden="true">${c.emoji}</span><span class="crave__label">${esc(c.label)}</span></button></li>`).join("");
+    `<li><button type="button" class="crave" data-crave="${c.id}" aria-pressed="false" style="--qc:${TINTS[i % TINTS.length]};--d:${i * 35}ms"><span class="crave__emoji" aria-hidden="true">${c.emoji}</span><span class="crave__label">${esc(c.label)}</span><span class="crave__go" aria-hidden="true">Swap it →</span></button></li>`).join("");
 
   function bar(label, usual, nb, unit, better) {
     const max = Math.max(usual, nb, 1);
@@ -68,6 +68,7 @@
           <div class="vs__emoji" aria-hidden="true">${c.emoji}</div>
           <p class="vs__name">${esc(c.usual.name)}</p>
         </div>
+        <span class="vs__vs" aria-hidden="true">VS</span>
         <div class="vs__col vs__col--nb">
           <span class="vs__tag">Your Sweet Swap</span>
           <img src="${r.image}" alt="" width="800" height="600">
@@ -82,12 +83,23 @@
       <div class="rd-actions">
         <a class="btn" href="recipes.html?r=${r.id}&cook=1">Make it now · ${r.minutes} min</a>
         <a class="btn btn--ghost" href="recipes.html?r=${r.id}">See recipe</a>
-      </div>`;
+      </div>
+      <button class="vs__again" type="button" data-again>↺ Try another craving</button>`;
+    // bars grow from zero
+    vs.querySelectorAll(".cmp__track span").forEach((b) => { const w = b.style.width; b.style.width = "0"; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = w; })); });
     if (!S.swaps.includes(id)) { S.swaps.push(id); app.save(); }
     app.award(`swap:${id}`, 3, `Sweet Swap: ${c.label}`);
     vs.classList.remove("is-in"); void vs.offsetWidth; vs.classList.add("is-in");
     vs.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  document.querySelector("[data-surprise]")?.addEventListener("click", () => {
+    const pool = CRAVINGS.filter((c) => !current || c.id !== current.id);
+    show(pool[Math.floor(Math.random() * pool.length)].id);
+  });
+  vs.addEventListener("click", (e) => {
+    if (e.target.closest("[data-again]")) list.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
 
   list.addEventListener("click", (e) => {
     const b = e.target.closest("[data-crave]");

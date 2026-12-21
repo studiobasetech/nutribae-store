@@ -15,12 +15,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/swap.css">
 </head>
 <body data-page="swap" data-app>
   <div id="site-top"></div>
 
   <main>
-    <section class="lab-hero">
+    <section class="lab-hero sw-hero">
+      <div class="sw-float" aria-hidden="true"><span>🍪</span><span>🍩</span><span>🧁</span><span>🍫</span><span>🍰</span><span>🥞</span></div>
       <div class="container">
         <p class="app-eyebrow">Sweet Swap</p>
         <h1 class="app-title">Craving something?</h1>
@@ -30,12 +32,13 @@
           <li><span>2</span>See your swap</li>
           <li><span>3</span>Make it in minutes</li>
         </ol>
+        <button class="btn sw-surprise" type="button" data-surprise>🎲 Surprise me</button>
       </div>
     </section>
     <div class="swap">
       <ul class="cravings" data-cravings aria-label="Cravings"></ul>
       <section class="card vs" data-vs hidden aria-live="polite"></section>
-      <p class="fine">“Usual” values are rough averages for a common serving and vary a lot by brand and size. NutriBae values are per serving from the Wellness Made Sweet cookbook.</p>
+      <p class="fine sw-fine">“Usual” values are rough averages for a common serving and vary a lot by brand and size. NutriBae values are per serving from the Wellness Made Sweet cookbook.</p>
     </div>
   </main>
 

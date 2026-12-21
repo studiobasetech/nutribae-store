@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Sweet Swap — playful, dessert-shop look (swap.html only)
+   Text: black, white or logo pink.
+   ========================================================================== */
+/* Hero */
+.sw-hero { padding: 48px 0 34px; text-align: center;
+  background: radial-gradient(60% 90% at 50% 0%, #FFE1F0 0%, rgba(255,225,240,0) 70%), radial-gradient(50% 80% at 100% 100%, #EEE6FF 0%, rgba(238,230,255,0) 70%), radial-gradient(45% 70% at 0% 80%, #FFF0C2 0%, rgba(255,240,194,0) 70%), #fff; }
+.sw-hero .container { display: flex; flex-direction: column; align-items: center; }
+.sw-hero .app-eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; color: #F19EC8; box-shadow: 0 6px 16px -8px rgba(241,158,200,.7); margin-bottom: 14px; }
+.sw-hero .app-title { font-size: clamp(38px, 7vw, 72px); line-height: 1; letter-spacing: -2px; }
+.sw-hero .app-sub { margin: 14px auto 0; font-size: 17px; line-height: 1.6; color: #111; text-align: center; }
+.sw-hero .swap-steps { justify-content: center; margin-top: 22px; }
+.sw-hero .swap-steps li { padding: 8px 16px 8px 8px; font-size: 14px; background: #fff; box-shadow: 0 6px 18px -10px rgba(17,17,17,.25); }
+.sw-hero .swap-steps li + li { position: relative; }
+.sw-hero .swap-steps span { width: 26px; height: 26px; background: #F19EC8; color: #fff; font-weight: 700; }
+.sw-surprise { margin-top: 22px; min-height: 50px; padding: 0 26px; font-size: 15px; font-weight: 700; box-shadow: 0 14px 28px -14px rgba(241,158,200,.95); }
+@media (min-width: 900px) { .sw-hero { padding: 72px 0 46px; } }
+
+/* floating desserts */
+.sw-float { position: absolute; inset: 0; pointer-events: none; }
+.sw-float span { position: absolute; font-size: 34px; opacity: .9; filter: drop-shadow(0 8px 10px rgba(17,17,17,.12)); animation: sw-bob 6s ease-in-out infinite; }
+.sw-float span:nth-child(1) { left: 6%; top: 22%; }
+.sw-float span:nth-child(2) { left: 14%; top: 68%; font-size: 26px; animation-delay: -1s; }
+.sw-float span:nth-child(3) { right: 8%; top: 18%; font-size: 38px; animation-delay: -2s; }
+.sw-float span:nth-child(4) { right: 15%; top: 70%; font-size: 28px; animation-delay: -3s; }
+.sw-float span:nth-child(5) { left: 26%; top: 8%; font-size: 22px; animation-delay: -4s; }
+.sw-float span:nth-child(6) { right: 27%; top: 6%; font-size: 24px; animation-delay: -5s; }
+@keyframes sw-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+@media (max-width: 699px) { .sw-float span:nth-child(5), .sw-float span:nth-child(6) { display: none; } .sw-float span { font-size: 24px !important; } .sw-float span:nth-child(1), .sw-float span:nth-child(3) { top: 6%; } .sw-float span:nth-child(2), .sw-float span:nth-child(4) { top: 84%; } }
+
+/* Craving grid */
+.swap { max-width: 1040px; padding-top: 26px; gap: 24px; }
+.cravings { gap: 14px; }
+@media (min-width: 700px) { .cravings { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
+.crave { min-height: 140px; border-radius: 26px; gap: 10px; padding: 16px 8px 14px; background: #fff; border: 1px solid #F3E4EC;
+  box-shadow: 0 10px 24px -18px rgba(17,17,17,.35); animation: sw-in .5s both cubic-bezier(.2,.9,.3,1.2); animation-delay: var(--d, 0ms); }
+.crave::after { width: 120px; height: 120px; opacity: .55; }
+.crave__emoji { width: 62px; height: 62px; border-radius: 20px; font-size: 34px !important; box-shadow: inset 0 -6px 12px rgba(255,255,255,.5); transition: transform .25s cubic-bezier(.2,.9,.3,1.4); }
+.crave__label { font-size: 14px !important; font-weight: 700; }
+.crave .crave__go { font-size: 12px; line-height: 16px; white-space: nowrap; font-weight: 700; color: #F19EC8; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.crave:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -16px rgba(241,158,200,.75); border-color: #F7C9DF; }
+.crave:hover .crave__emoji { transform: scale(1.1) rotate(-6deg); }
+.crave:hover .crave__go, .crave[aria-pressed="true"] .crave__go { opacity: 1; transform: none; }
+.crave[aria-pressed="true"] { background: #FFF3F9; border-color: #F19EC8; box-shadow: inset 0 0 0 1px #F19EC8, 0 18px 34px -16px rgba(241,158,200,.75); }
+@media (hover: none) { .crave__go { display: none; } }
+@keyframes sw-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* Result card */
+.swap .vs { padding: 26px; border-radius: 32px; scroll-margin-top: calc(var(--header-h) + 14px); display: grid; gap: 20px; }
+.vs__head { justify-content: center; text-align: center; flex-direction: column; gap: 8px; }
+.vs__head .app-eyebrow { color: #111; font-size: 13px; }
+.vs__badge { padding: 8px 16px; font-size: 15px; font-weight: 700; background: #F19EC8; color: #fff; box-shadow: 0 10px 22px -10px rgba(241,158,200,.95); }
+.vs__cols { position: relative; gap: 16px; align-items: stretch; }
+.vs__col { padding: 14px; border-radius: 24px; }
+.vs__col img, .vs__emoji { border-radius: 18px; aspect-ratio: 1 / 1; }
+.vs__emoji { font-size: 72px; filter: grayscale(.15); }
+.vs__col--nb { box-shadow: 0 18px 36px -20px rgba(241,158,200,.9); }
+.vs__col--nb img { box-shadow: 0 10px 22px -14px rgba(17,17,17,.45); }
+.vs__name { font-size: 17px; line-height: 1.25; }
+.vs__tag { font-size: 11.5px; letter-spacing: 1.4px; }
+.vs__col--nb .vs__tag { color: #F19EC8 !important; }
+.vs__vs { position: absolute; z-index: 2; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  background: #111; color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 16px; letter-spacing: .5px; border: 4px solid #fff; box-shadow: 0 10px 20px -8px rgba(17,17,17,.45); }
+.cmp { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.8); border: 1px solid #F3E4EC; }
+.cmp__label { font-size: 15px; }
+.cmp__bar { grid-template-columns: 78px 1fr 50px; font-size: 12.5px; color: #111; }
+.cmp__bar span:first-child { opacity: .65; }
+.cmp__bar--nb span:first-child { opacity: 1; font-weight: 700; }
+.cmp__track { height: 16px; border-radius: 8px; }
+.cmp__track span { transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.swap .vs .rd-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.swap .vs .rd-actions .btn { min-height: 50px; padding: 0 24px; }
+.vs__again { justify-self: center; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: #111; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (min-width: 900px) {
+  .swap .vs { padding: 34px 40px; }
+  .vs__cols { gap: 28px; max-width: 760px; margin: 0 auto; width: 100%; }
+  .cmp { max-width: 760px; margin: 0 auto; width: 100%; }
+}
+.sw-fine { max-width: 60ch; margin: 0 auto; font-size: 12.5px; line-height: 1.6; color: #111; opacity: .6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-float span, .crave { animation: none; }
+  .crave, .crave__emoji, .cmp__track span { transition: none; }
+}
+@media (max-width: 699px) { .vs__vs { width: 40px; height: 40px; font-size: 13px; border-width: 3px; top: 38%; } .vs__cols { gap: 14px; } .vs__emoji { font-size: 54px; } }
+/* 6 cravings per row on computers (less empty space on the sides) */
+@media (min-width: 1000px) {
+  .swap { max-width: 1240px; }
+  .swap .cravings { display: flex; flex-wrap: wrap; justify-content: center; }
+  .swap .cravings li { width: calc((100% - 5 * 16px) / 6); }
+}
+
+.swap .vs[hidden] { display: none; }

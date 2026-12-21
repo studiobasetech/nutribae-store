@@ -1334,3 +1334,15 @@ body.srch-open { overflow: hidden; }
 @media (min-width: 1024px) {
   .site-header__inner { max-width: none; padding-left: 16px; padding-right: 20px; }
 }
+/* FAQ search + topic chips */
+.faq-tools { display: grid; gap: 14px; margin-bottom: 8px; }
+.faq-search { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 16px; border: 1px solid #EAD6E1; border-radius: 999px; background: #fff; color: #111; }
+.faq-search svg { width: 18px; height: 18px; flex: none; }
+.faq-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: #111; }
+.faq-search:focus-within { border-color: #F19EC8; box-shadow: 0 0 0 3px rgba(241,158,200,.25); }
+.faq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.faq-chips a { padding: 7px 14px; border-radius: 999px; background: #FFF3F9; color: #111; font-size: 13.5px; font-weight: 600; text-decoration: none; }
+.faq-chips a:hover { background: #F19EC8; color: #fff; }
+.faq-none { margin: 4px 0 0; color: #111; }
+.faq-none[hidden], .faq h2[hidden], .faq details[hidden] { display: none; }
+.faq h2[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
