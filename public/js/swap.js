@@ -26,6 +26,16 @@
     { id: "apple-pie", emoji: "🥧", label: "Apple pie", recipe: "apple-crumble", usual: { name: "1 slice of apple pie", kcal: 410, protein: 4, carbs: 58 } },
     { id: "ice-cream", emoji: "🍨", label: "Cookie dough ice cream", recipe: "cookie-dough-bowl", usual: { name: "1 cup cookie dough ice cream", kcal: 340, protein: 5, carbs: 40 } },
     { id: "pina-colada", emoji: "🍍", label: "Piña colada", recipe: "pina-colada-vanilla-tropical", usual: { name: "Store-bought piña colada smoothie (16 oz)", kcal: 400, protein: 4, carbs: 80 } },
+    { id: "waffles", emoji: "🧇", label: "Waffles", recipe: "vanilla-or-chocolate-waffles", usual: { name: "2 restaurant waffles with syrup", kcal: 550, protein: 10, carbs: 85 } },
+    { id: "hazelnut", emoji: "🌰", label: "Chocolate hazelnut", recipe: "chocolate-hazelnut-cups", usual: { name: "2 tbsp chocolate hazelnut spread on toast", kcal: 300, protein: 6, carbs: 36 } },
+    { id: "carrot-cake", emoji: "🥕", label: "Carrot cake", recipe: "carrot-cake-bliss-balls", usual: { name: "1 slice of carrot cake with frosting", kcal: 490, protein: 5, carbs: 60 } },
+    { id: "berry-smoothie", emoji: "🫐", label: "Berry smoothie", recipe: "berry-vanilla-blast", usual: { name: "Coffee-shop berry smoothie (16 oz)", kcal: 300, protein: 4, carbs: 65 } },
+    { id: "strawberry-smoothie", emoji: "🍓", label: "Strawberry smoothie", recipe: "strawberry-almond-swirl", usual: { name: "Strawberry banana smoothie (16 oz)", kcal: 280, protein: 4, carbs: 60 } },
+    { id: "banana-shake", emoji: "🍌", label: "Chocolate banana shake", recipe: "chocolate-banana-peanut-butter-cup", usual: { name: "Chocolate peanut butter banana shake (16 oz)", kcal: 620, protein: 14, carbs: 80 } },
+    { id: "cookie-dough-shake", emoji: "🥄", label: "Cookie dough shake", recipe: "cookie-dough", usual: { name: "Cookie dough milkshake (16 oz)", kcal: 700, protein: 12, carbs: 95 } },
+    { id: "frosty", emoji: "🍦", label: "Chocolate frosty", recipe: "chocolate-almond-bliss", usual: { name: "Fast-food chocolate frosty (medium)", kcal: 470, protein: 12, carbs: 74 } },
+    { id: "donuts", emoji: "🍩", label: "Donuts", recipe: "brownie-pancakes", usual: { name: "2 glazed donuts", kcal: 380, protein: 4, carbs: 44 } },
+    { id: "pastry", emoji: "🥐", label: "Fruit pastry", recipe: "crepes-with-fruit-filling", usual: { name: "1 bakery fruit danish", kcal: 420, protein: 6, carbs: 48 } },
   ].filter((c) => R.some((r) => r.id === c.recipe));
 
   const list = document.querySelector("[data-cravings]");

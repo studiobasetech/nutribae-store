@@ -83,11 +83,12 @@
   .crave, .crave__emoji, .cmp__track span { transition: none; }
 }
 @media (max-width: 699px) { .vs__vs { width: 40px; height: 40px; font-size: 13px; border-width: 3px; top: 38%; } .vs__cols { gap: 14px; } .vs__emoji { font-size: 54px; } }
-/* 6 cravings per row on computers (less empty space on the sides) */
+/* 5 cravings per row on computers: 25 recipes = 5 even rows */
 @media (min-width: 1000px) {
-  .swap { max-width: 1240px; }
+  .swap { max-width: 1120px; }
   .swap .cravings { display: flex; flex-wrap: wrap; justify-content: center; }
-  .swap .cravings li { width: calc((100% - 5 * 16px) / 6); }
+  .swap .cravings li { width: calc((100% - 4 * 18px) / 5); }
+  .swap .cravings { gap: 18px; }
 }
 
 .swap .vs[hidden] { display: none; }
