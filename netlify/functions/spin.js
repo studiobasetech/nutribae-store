@@ -110,6 +110,34 @@ async function makeCode(stripe, percent, email, kind) {
   return code;
 }
 
+// Shared fallback code (SPIN10, SPIN15…): made on the spot if it doesn't exist yet,
+// so a winner never gets a code Stripe doesn't know.
+async function ensureShared(stripe, percent) {
+  const code = `SPIN${percent}`;
+  const found = await stripe.promotionCodes.list({ code, active: true, limit: 1 });
+  if (found.data[0]) return code;
+  const coupon = await couponFor(stripe, percent);
+  const base = { code, metadata: { source: "spin-to-win-fallback" } };
+  try {
+    await stripe.promotionCodes.create({ ...base, promotion: { type: "coupon", coupon: coupon.id } });
+  } catch (err) {
+    if (!/promotion/i.test(err.message || "")) throw err;
+    await stripe.promotionCodes.create({ ...base, coupon: coupon.id });
+  }
+  return code;
+}
+// Unique one-time code; one retry; then the shared code (created if missing).
+async function winCode(percent, email, kind) {
+  if (!process.env.STRIPE_SECRET_KEY) return `SPIN${percent}`;
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-10-28.endive" });
+  for (let i = 0; i < 2; i++) {
+    try { return await makeCode(stripe, percent, email, kind); }
+    catch (err) { console.error("Spin code error:", err.type || "", err.code || "", err.message); }
+  }
+  try { return await ensureShared(stripe, percent); }
+  catch (err) { console.error("Spin fallback code error:", err.message); return `SPIN${percent}`; }
+}
+
 // Every code this person won on the wheel, newest first.
 function couponsOf(entry) {
   const all = [...(entry.wins || []), entry.lastWin, entry.firstSpin, entry.lastResult].filter((r) => r && r.code);
@@ -215,17 +243,7 @@ exports.handler = async (event) => {
     if (kind === "order") entry.orderCredits = Math.max(0, (entry.orderCredits || 0) - 1);
     else entry.lastWeekly = weekKey(today);
     await st.setJSON(key, entry);
-    let code = null;
-    if (slice.percent > 0) {
-      try {
-        if (!process.env.STRIPE_SECRET_KEY) throw new Error("no key");
-        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-10-28.endive" });
-        code = await makeCode(stripe, slice.percent, entry.email, kind);
-      } catch (err) {
-        console.error("Spin code error:", err.message);
-        code = `SPIN${slice.percent}`;
-      }
-    }
+    const code = slice.percent > 0 ? await winCode(slice.percent, entry.email, kind) : null;
     const result = { index, label: slice.label, percent: slice.percent, code, kind, at: Date.now() };
     entry.lastResult = result;
     if (code) { entry.lastWin = result; entry.wins = [...(entry.wins || []), result].slice(-20); }
@@ -260,21 +278,7 @@ exports.handler = async (event) => {
 
   const index = pick(kind);
   const slice = SLICES[index];
-  let code = null, codeError = null;
-  if (slice.percent > 0) {
-    if (process.env.STRIPE_SECRET_KEY) {
-      try {
-        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2026-10-28.endive" });
-        code = await makeCode(stripe, slice.percent, email, kind);
-      } catch (err) {
-        console.error("Spin code error:", err.type || "", err.code || "", err.message);
-        codeError = true;
-      }
-    } else {
-      codeError = true;
-    }
-    if (codeError) code = `SPIN${slice.percent}`; // shared fallback code (create it in Stripe) until the key works
-  }
+  const code = slice.percent > 0 ? await winCode(slice.percent, email, kind) : null;
 
   const result = { index, label: slice.label, percent: slice.percent, code, kind, at: Date.now() };
   const known = entry && entry.firstSpin;
@@ -297,3 +301,4 @@ exports.handler = async (event) => {
   });
   return json(200, { ...result, token: tokenFor(key), birthday: birthday ? { mm: birthday.mm, dd: birthday.dd } : null });
 };
+module.exports.winCode = winCode;

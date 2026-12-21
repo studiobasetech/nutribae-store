@@ -85,6 +85,8 @@
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const showTabs = document.body.hasAttribute("data-app") || standalone;
 
+  // Link to the policies page once the lawyer's texts are on the site (e.g. "terms.html").
+  const TERMS_URL = "";
   const SOCIAL = {
     facebook: "#",  // add your Facebook URL here when you have one
     instagram: "https://www.instagram.com/nutribae.shop/",
@@ -184,7 +186,7 @@
       <nav class="footer-links" aria-label="Footer">
         ${NAV.filter((n) => n.desk).map((n) => `<a href="${n.href}">${n.label}</a>`).join("")}
         ${STRIPE_PORTAL_URL ? `<a href="${STRIPE_PORTAL_URL}">Manage subscription</a>` : ""}
-        <a href="#">Terms and Policies</a> <!-- TODO: terms page -->
+        ${TERMS_URL ? `<a href="${TERMS_URL}">Terms and Policies</a>` : ""}
       </nav>
       <p class="footer-fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <div>© ${new Date().getFullYear()} NutriBae</div>
