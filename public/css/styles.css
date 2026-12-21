@@ -1322,3 +1322,6 @@ body.srch-open { overflow: hidden; }
 /* account icon: small pink dot when signed in */
 .icon-btn.is-signed-in { position: relative; }
 .icon-btn.is-signed-in::after { content: ""; position: absolute; top: 9px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: #F19EC8; box-shadow: 0 0 0 2px #fff; }
+
+/* FDA supplement disclaimer, on every page */
+.footer-fda { max-width: 640px; margin: 0 auto; font-size: 11.5px; line-height: 1.5; color: #111; opacity: .7; text-align: center; }

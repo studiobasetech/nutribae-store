@@ -80,7 +80,7 @@
 
     function reset() {
       P.x = Math.max(30, VW * 0.12); P.y = GROUND_Y - P.h; P.vy = 0; P.onGround = true; P.jumps = 0; P.hurt = 0;
-      items = []; plats = []; fx = []; dust = []; dist = 0; speed = 260; score = 0; hearts = 3; spawnT = 1.0; platT = 2.4; elapsed = 0;
+      items = []; plats = []; fx = []; dust = []; dist = 0; speed = 340; score = 0; hearts = 3; spawnT = 0.7; platT = 2.4; elapsed = 0;
     }
     function jump() {
       if (!running) return;
@@ -95,7 +95,7 @@
     }
     function spawnThing() {
       const x = VW + 30, r = Math.random();
-      if (r < 0.4) {
+      if (r < 0.5) { // 50% obstacles (was 40%)
         const pick = Math.random();
         const im = pick < 0.4 ? IMG.cake : pick < 0.75 ? IMG.dumbbell : null;
         if (im) { const sz = size(im, im === IMG.cake ? 0.42 : 0.46); items.push({ type: "bad", im, x, y: GROUND_Y - sz.h + 4, w: sz.w, h: sz.h }); }
@@ -118,7 +118,7 @@
 
     function step(dt) {
       elapsed += dt;
-      speed = Math.min(600, 260 + elapsed * 7);
+      speed = Math.min(660, 340 + elapsed * 9); // starts faster, builds up quicker
       dist += speed * dt;
       const prevBottom = P.y + P.h;
       P.vy += 1800 * dt; P.y += P.vy * dt; P.onGround = false;
@@ -139,7 +139,7 @@
       plats = plats.filter((o) => o.x + o.w > -40);
       dust = dust.filter((d) => d.t > 0); fx = fx.filter((f) => f.t > 0);
       spawnT -= dt; platT -= dt;
-      if (spawnT <= 0) { spawnThing(); spawnT = Math.max(0.5, 1.3 - elapsed * 0.012) * (0.7 + Math.random() * 0.6); }
+      if (spawnT <= 0) { spawnThing(); spawnT = Math.max(0.5, 1.05 - elapsed * 0.014) * (0.7 + Math.random() * 0.6); }
       if (platT <= 0) { spawnPlatform(); platT = 3.2 + Math.random() * 3; }
       const body = { x: P.x, y: P.y, w: P.w, h: P.h };
       for (const o of items) {

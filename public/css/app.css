@@ -558,7 +558,7 @@ body[data-app] main { padding-bottom: 32px; }
 .bk-prize__body { display: grid; gap: 2px; }
 .bk-prize__body strong { font-size: 15px; }
 .bk-prize__body small { font-size: 12px; color: var(--muted); }
-.bk-prize__go { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #000; color: #fff; white-space: nowrap; }
+.bk-prize__go { font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: var(--wheel-blue); color: #000; white-space: nowrap; }
 
 .bk-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .bk-tiers li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
@@ -723,7 +723,7 @@ body[data-page="bakery"] .spin-tab { display: none; } /* keeps the game area cle
 .wf-prod:nth-child(2n) { animation-delay: .4s; }
 .wf-prod:nth-child(3n) { animation-delay: .8s; }
 .wf-prod img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
-.wf-prod b { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 2px 6px; border-radius: 6px; background: #000; color: #FFF6A8; font-size: 10px; letter-spacing: .5px; }
+.wf-prod b { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); padding: 2px 6px; border-radius: 6px; background: var(--wheel-blue); color: #000; font-size: 10px; letter-spacing: .5px; }
 @keyframes wf-bob { 50% { transform: translateY(-5px); } }
 .wf-chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .wf-chips li { padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: #000; font-size: 12px; font-weight: 600; }
@@ -751,7 +751,7 @@ body[data-page="bakery"] .spin-tab { display: none; } /* keeps the game area cle
 .bk-modal__close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #F6F6F6; color: #111; font-size: 15px; cursor: pointer; }
 .bk-glow { background: #F19EC8; color: #fff; border: 0; font-weight: 800; letter-spacing: .3px; box-shadow: 0 6px 0 #111; animation: wf-pulse 1.6s ease-in-out infinite; }
 .bk-modal .rd-link { display: block; margin: 10px auto 0; }
-.wf-pick__kicker, .wf-almost__kicker { display: inline-block; margin: 0; padding: 5px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.wf-pick__kicker, .wf-almost__kicker { display: inline-block; margin: 0; padding: 5px 12px; border-radius: 999px; background: var(--wheel-blue); color: #000; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
 .wf-almost__kicker { background: #F19EC8; }
 .wf-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .wf-card { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 8px 12px; border: 2px solid #F3F3F3; border-radius: 18px; background: #fff; color: #111; cursor: pointer; font: inherit; transition: transform .15s, border-color .15s; }
@@ -760,7 +760,7 @@ body[data-page="bakery"] .spin-tab { display: none; } /* keeps the game area cle
 .wf-card:disabled { opacity: .45; cursor: not-allowed; }
 .wf-card__img { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 14px; background: #FFF3F9; overflow: hidden; }
 .wf-card__img img { width: 88%; height: 88%; object-fit: contain; }
-.wf-card__img b, .wf-almost__img span { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 6px; background: #111; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .5px; transform: rotate(-6deg); }
+.wf-card__img b, .wf-almost__img span { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 6px; background: var(--wheel-blue); color: #000; font-size: 11px; font-weight: 900; letter-spacing: .5px; transform: rotate(-6deg); }
 .wf-card strong { font-size: 13px; line-height: 1.2; margin-top: 4px; }
 .wf-card__price s { color: #111; opacity: .5; font-size: 12px; }
 .wf-card__price em { font-style: normal; font-weight: 900; font-size: 18px; color: #F19EC8; }
@@ -970,3 +970,6 @@ body[data-page="profile"] .spin-tab:not(.is-hot) { display: none; }
 .lg-guest { font-weight: 700; font-size: 15px; color: #111; text-decoration: underline; text-underline-offset: 4px; }
 .lg-fine { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #111; opacity: .6; }
 .lg-fine a { color: #111; }
+
+/* Pick-your-prize title: same pixel style as the WIN FREE PRODUCTS banner */
+.bk-modal.wf-pick h2 { margin: 14px 0 10px; font-family: "Press Start 2P", var(--font-head); font-size: clamp(15px, 4.4vw, 22px); font-weight: 400; line-height: 1.45; letter-spacing: 1px; text-transform: uppercase; color: #F19EC8; text-shadow: 3px 3px 0 #111, 5px 5px 0 rgba(17,17,17,.15); }

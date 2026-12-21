@@ -1,3 +1,19 @@
+/* Friendly connection errors */
+(function () {
+  const raw = window.fetch && window.fetch.bind(window);
+  if (!raw || raw.nbWrapped) return;
+  const wrapped = (...args) => raw(...args).catch((err) => {
+    // Browsers say "Failed to fetch" / "Load failed" when the server can't be reached.
+    if (err && err.name === "TypeError") {
+      const e = new TypeError(navigator.onLine === false ? "You’re offline. Check your internet and try again." : "We couldn’t connect right now. Please try again in a moment.");
+      e.cause = err; throw e;
+    }
+    throw err;
+  });
+  wrapped.nbWrapped = true;
+  window.fetch = wrapped;
+})();
+
 /* ==========================================================================
    Shared layout — header, menu, cart drawer, footer.
    Edit the nav or footer HERE once and every page updates.
@@ -156,6 +172,7 @@
         ${STRIPE_PORTAL_URL ? `<a href="${STRIPE_PORTAL_URL}">Manage subscription</a>` : ""}
         <a href="#">Terms and Policies</a> <!-- TODO: terms page -->
       </nav>
+      <p class="footer-fda">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p>
       <div>© ${new Date().getFullYear()} NutriBae</div>
       <div class="socials">
         <a href="${SOCIAL.facebook}" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M13.3 23v-8.2h2.6l.4-3h-3V9.9c0-.9.3-1.5 1.5-1.5h1.6V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.6v3h2.6V23z" fill="#fff"/></svg></a>

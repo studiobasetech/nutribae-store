@@ -335,17 +335,17 @@
       <p class="wf-almost__timer">⏳ Reserved for you for <strong data-endsat="${ev.endsAt}">${timeLeft(ev.endsAt - Date.now())}</strong></p>
       <button class="btn btn--block bk-glow" type="button" data-mshare>Invite friends now 💗</button>
       <button class="rd-link" type="button" data-mplay>Play the game to earn stars ⭐</button>
+      <button class="rd-link" type="button" data-pick>↺ Change product · see all free products</button>
     </div>`;
   }
   function openAlmost(fresh) { if (state && state.event && PRIZES[state.event.prize]) openModal(almostHTML(fresh)); }
 
-  // On each visit: pick a product first; afterwards a daily "almost there" reminder.
+  // Every time the Play To Win tab opens: no product yet → "Pick your FREE product";
+  // product already picked → its "almost ready" progress popup (with "Change product").
   function autoPopups() {
     if (!state) return;
-    const ev = activeEvent();
-    if (!ev) { if (!sessionStorage.getItem("nb_wf_picked")) openPicker(); return; }
-    const day = new Date().toLocaleDateString("en-CA");
-    if (get("nb_wf_popup_day") !== day) { set("nb_wf_popup_day", day); openAlmost(false); }
+    if (!activeEvent()) openPicker();
+    else openAlmost(false);
   }
 
   /* ---------- Game ---------- */
