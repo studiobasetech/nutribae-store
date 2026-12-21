@@ -214,7 +214,7 @@ exports.handler = async (event) => {
   }
 
   try {
-    const session = await stripe.checkout.sessions.create({
+    const params = {
       // Any Subscribe & Save item makes this a subscription checkout; one-time
       // items in the same cart are charged once with the first payment.
       mode: hasSubscription ? "subscription" : "payment",
@@ -250,7 +250,18 @@ exports.handler = async (event) => {
       success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/shop.html`,
       integration_identifier: `nutribae-store-${randomLetters(8)}`,
-    });
+    };
+    let session;
+    try {
+      session = await stripe.checkout.sessions.create(params);
+    } catch (err) {
+      // The "send me promotions" checkbox needs Stripe's Checkout terms accepted
+      // (Stripe → Settings → Checkout). Until then, check out without it.
+      if (!/consent_collection/.test(err.message || "")) throw err;
+      console.warn("Checkout: email-consent checkbox is off until you accept Stripe's Checkout terms (Settings → Checkout).");
+      delete params.consent_collection;
+      session = await stripe.checkout.sessions.create(params);
+    }
     return json(200, { url: session.url });
   } catch (err) {
     console.error("Stripe checkout error:", err.type, err.code, err.message); // never log keys
