@@ -74,6 +74,19 @@
   const dateLong = (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   let ordersShown = 5;
 
+  // Bundles show a photo of every product inside (e.g. Vanilla + Chocolate).
+  const partsOf = (x) => { const it = x.productId && window.NB_findItem ? window.NB_findItem(x.productId) : null; return it && it.isBundle ? it.parts : null; };
+  function itemPics(x) {
+    const parts = partsOf(x);
+    const pics = parts ? parts.map((p) => p.image).filter(Boolean) : [x.image].filter(Boolean);
+    if (!pics.length) return `<span class="pf-oitems__img">💗</span>`;
+    return `<span class="pf-oitems__img${pics.length > 1 ? ` is-multi n${Math.min(pics.length, 3)}` : ""}">${pics.slice(0, 3).map((src) => `<img src="${esc(src)}" alt="" loading="lazy" width="56" height="56">`).join("")}</span>`;
+  }
+  function bundleParts(x) {
+    const parts = partsOf(x);
+    return parts ? `<small>${parts.map((p) => esc(String(p.shortName || p.name).split(" — ")[0])).join(" + ")}</small>` : "";
+  }
+
   function orderCard(o, i) {
     if (o.error) {
       return `<li class="pf-order"><div class="pf-order__top"><strong>Order from ${short(o.at)}</strong><span class="pf-pill">Placed</span></div>
@@ -103,7 +116,9 @@
     const addr = o.shipTo ? `${esc(o.shipTo.name)}<br>${esc(o.shipTo.line1)}${o.shipTo.line2 ? `, ${esc(o.shipTo.line2)}` : ""}<br>${esc(o.shipTo.city)}, ${esc(o.shipTo.state)} ${esc(o.shipTo.zip)}` : "";
     const brand = o.payment ? o.payment.brand.replace(/^\w/, (c) => c.toUpperCase()) : "";
     const help = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Help with ${o.orderName ? `order ${o.orderName}` : `my order from ${dateLong(o.createdAt)}`}`)}`;
-    const reviewable = o.stage >= 2 ? products.filter((x) => x.productId).slice(0, 1)[0] : null;
+    // Review link: a single product's page (for a bundle, its first product).
+    const reviewId = o.stage >= 2 ? products.map((x) => { const parts = partsOf(x); return parts ? parts[0].id : x.productId; }).filter(Boolean)[0] : null;
+    const reviewable = reviewId ? { productId: reviewId } : null;
     return `<li class="pf-order">
       <div class="pf-order__top">
         <div><strong>${ref}</strong><small class="pf-order__date">${dateLong(o.createdAt)} · ${money(o.total)}${o.test ? " · test order" : ""}</small></div>
@@ -111,8 +126,8 @@
       </div>
       ${steps}${eta}${note}
       <ul class="pf-oitems">${o.items.map((x) => `<li>
-        <span class="pf-oitems__img">${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy" width="56" height="56">` : "💗"}</span>
-        <span class="pf-oitems__name">${esc(x.name)}${x.plan === "sub" ? `<small>Subscribe &amp; Save · monthly</small>` : ""}${x.gift ? `<small>Free gift 🎁</small>` : ""}</span>
+        ${itemPics(x)}
+        <span class="pf-oitems__name">${esc(x.name)}${bundleParts(x)}${x.plan === "sub" ? `<small>Subscribe &amp; Save · monthly</small>` : ""}${x.gift ? `<small>Free gift 🎁</small>` : ""}</span>
         <span class="pf-oitems__qty">×${x.qty}</span>
         <span class="pf-oitems__price">${x.total ? money(x.total) : "Free"}</span>
       </li>`).join("")}</ul>

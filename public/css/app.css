@@ -1009,3 +1009,8 @@ body[data-page="profile"] .spin-tab:not(.is-hot) { display: none; }
 .pf-sum .is-save span:last-child { color: #F19EC8; font-weight: 700; }
 .pf-sum .is-total { margin-top: 4px; padding-top: 6px; border-top: 1px solid #F4D7E5; font-weight: 800; }
 .pf-ohelp { margin-top: 10px; }
+
+/* Bundle photos side by side in My orders */
+.pf-oitems li { grid-template-columns: auto 1fr auto auto; }
+.pf-oitems__img.is-multi { display: flex; gap: 6px; width: auto; height: auto; background: transparent; overflow: visible; border-radius: 0; }
+.pf-oitems__img.is-multi img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #fff; }
