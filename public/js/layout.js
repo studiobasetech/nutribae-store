@@ -126,7 +126,9 @@
       <nav class="side-nav">${groupedLinks()}</nav>
     </aside>
 
-    <div class="announcement">Free shipping on all USA orders</div>
+    <div class="announcement" role="note" aria-label="Free shipping on all USA orders">
+      <div class="announcement__track" aria-hidden="true">${Array(16).fill('<span>Free shipping on all USA orders</span><i>✦</i>').join("")}</div>
+    </div>
     <header class="site-header">
       <div class="container site-header__inner">
         <div class="site-header__left">
