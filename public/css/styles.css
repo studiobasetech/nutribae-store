@@ -1352,3 +1352,7 @@ body.srch-open { overflow: hidden; }
 .spin-tab.is-hot .spin-tab__close { left: 20px; }
 /* Bonus spin title in cursive */
 .spin-modal.is-bonus #spin-title { font-family: "Pacifico", cursive; font-weight: 400; color: var(--wheel-blue); text-shadow: 0 1px 0 rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.08); font-size: clamp(26px, 6vw, 34px); line-height: 1.3; letter-spacing: 0; }
+/* Same look for every state of the side tab (Spin to win · My rewards · FREE SPIN) */
+.spin-tab { width: 32px; }
+.spin-tab__open { background: #F19EC8; color: var(--wheel-blue); font-family: "Fredoka", var(--font-head); font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: .5px; padding: 0; text-shadow: 1px 1px 0 rgba(0,0,0,.18); }
+.spin-tab__close { left: 20px; }
