@@ -1014,3 +1014,11 @@ body[data-page="profile"] .spin-tab:not(.is-hot) { display: none; }
 .pf-oitems li { grid-template-columns: auto 1fr auto auto; }
 .pf-oitems__img.is-multi { display: flex; gap: 6px; width: auto; height: auto; background: transparent; overflow: visible; border-radius: 0; }
 .pf-oitems__img.is-multi img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: #fff; }
+@media (max-width: 560px) {
+  .pf-oitems li { grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 0; }
+  .pf-oitems__img { grid-row: 1 / span 2; }
+  .pf-oitems__img.is-multi img { width: 42px; height: 48px; }
+  .pf-oitems__name { grid-column: 2; grid-row: 1 / span 2; }
+  .pf-oitems__price { grid-column: 3; grid-row: 1; justify-self: end; }
+  .pf-oitems__qty { grid-column: 3; grid-row: 2; justify-self: end; }
+}
