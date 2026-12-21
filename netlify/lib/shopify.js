@@ -15,7 +15,7 @@ const API_VERSION = "2026-10";
 let cachedToken = null; // { token, expiresAt }
 
 // Read a setting without stray spaces, line breaks or quotes (easy to paste by accident).
-const env = (k) => String(process.env[k] || "").trim().replace(/^["']|["']$/g, "").trim();
+const env = (k) => String(process.env[k] || "").trim().replace(new RegExp(`^${k}\\s*=\\s*`), "").replace(/^["']|["']$/g, "").trim(); // also drops a pasted "NAME=" in front
 
 function isConfigured() {
   return Boolean(env("SHOPIFY_SHOP") && env("SHOPIFY_CLIENT_ID") && env("SHOPIFY_CLIENT_SECRET"));
