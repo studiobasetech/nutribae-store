@@ -1494,7 +1494,7 @@ body.srch-open { overflow: hidden; }
 .bundle-card__items { display: none; }
 .bundle-card__price { font-size: 17px; }
 .bundle-card__price s { font-size: 14px; }
-.bundle-card .btn { align-self: stretch; text-align: center; padding: 10px 12px; font-size: 14px; }
+.bundle-card .btn { align-self: stretch; text-align: center; padding: 10px 12px; font-size: 14px; white-space: nowrap; }
 @media (max-width: 639px) { .bundle-grid { grid-auto-columns: 72%; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } .bundles__head p { font-size: 13px; } }
 @media (min-width: 900px) { .bundles__head p { display: block; } }
 .bundles__swipe { display: none; } @media (max-width: 899px) { .bundles__swipe { display: inline; } }
